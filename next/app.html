@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 아이 배움일지</title>
+<script src="bridge.js" data-api="https://bqdazkvxecfpwecquznb.supabase.co/functions/v1/soma-parent"></script>
+<base target="_top">
+<meta charset="UTF-8">
+<link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1qBA2AbEs1o0y0dL036k8Kk70EqRfy_Z7&amp;sz=w180">
+<link rel="icon" href="https://drive.google.com/thumbnail?id=1qBA2AbEs1o0y0dL036k8Kk70EqRfy_Z7&amp;sz=w180">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="배움일지">
+<style>
+  .brand{background:#fff;border-radius:14px;padding:18px 20px;margin-top:12px;text-align:center}
+.brand img{height:30px;display:inline-block}
+ .nt{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px}
+.nt.imp{border:2px solid #f0c14b;background:#fffdf5}
+.nt.fold{cursor:pointer;padding:12px 14px}
+.nt.fold .ntt{margin-bottom:0}
+.nt.fold .ntb{display:none;margin-top:8px}
+.nt.fold.open .ntb{display:block}
+.nti{margin-top:10px;font-size:12px;color:#7a8794}
+.nti img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #e3e8ee}
+.nt.fold .ntv{float:right;font-size:11.5px;font-weight:700;color:#7a8794;margin-left:8px}
+.nt.fold .ntv::after{content:'펼치기 ▾'}
+.nt.fold.open .ntv::after{content:'접기 ▴'}
+.ntt{font-size:14.5px;font-weight:900;margin-bottom:6px}
+.ntb{font-size:13px;color:#4a5563;line-height:1.6}
+.ntg{display:inline-block;font-size:10.5px;font-weight:800;color:#8a6d1f;
+ background:#fff4d8;padding:3px 8px;border-radius:999px;margin-bottom:6px}
+:root{--bg:#f5f7fb;--card:#fff;--ink:#18212b;--dim:#7a8593;--line:#e8ecf2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:15px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:78px}
+.top{padding:22px 18px 17px;color:#fff;
+ background:linear-gradient(145deg,#17263d 0%,#253e62 55%,#375d83 100%)}
+.eyebrow{font-size:11px;opacity:.7;letter-spacing:.07em;margin-bottom:6px}
+.nm{font-size:24px;font-weight:900;margin:0}
+/* 오른쪽 위 알림 켜기/끄기 (2026-11-24 원장님) */
+.top{position:relative}
+.bell{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:7px;border:1.5px solid rgba(255,255,255,.55);
+ background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:4px 5px 4px 11px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;min-height:34px}
+.bell .sw{position:relative;width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.3);transition:background .2s}
+.bell .sw::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bell.on .sw{background:#34c46a}.bell.on .sw::after{left:19px}
+.bell:not(.on) .ic{display:inline-block;animation:bellwig 2.4s ease-in-out infinite}
+.bell.busy{opacity:.6;pointer-events:none}
+@keyframes bellwig{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-14deg)}94%{transform:rotate(14deg)}97%{transform:rotate(-7deg)}}
+.top .eyebrow{padding-right:120px}
+/* 연산왕 왕관: 목표를 채우면 다음 회차가 시작할 때까지 이름 옆에 */
+.crown{display:inline-flex;align-items:center;gap:4px;margin-left:8px;vertical-align:4px;border:0;background:transparent;padding:0;font-family:inherit;cursor:pointer}
+.crown svg{width:42px;height:34px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.crown.face svg.kf{width:46px;height:46px;vertical-align:-6px}
+.kfpick{margin-top:8px;padding:12px;border-radius:16px;background:#fff8e6;border:1px solid #f3dca0;text-align:center}
+.kfpt{font-size:14px;font-weight:800;color:#3b2a00}
+.kfrow{display:flex;justify-content:center;gap:14px;margin-top:10px}
+.kfp{border:2px solid #f0d9a0;background:#fff;border-radius:16px;padding:8px 10px 6px;font-family:inherit;cursor:pointer}
+.kfp.on{border-color:#f5b400;box-shadow:0 0 0 3px rgba(245,180,0,.3)}
+.kfp svg{width:84px;height:84px;display:block}
+.kfp span{display:block;font-size:13px;font-weight:800;color:#3b2a00;margin-top:2px}
+.crown.lit svg{animation:crownglow 2.6s ease-in-out infinite}
+.crown small{font-size:10.5px;font-weight:800;color:#3b2a00;background:linear-gradient(135deg,#ffe27a,#f5b400);border-radius:999px;padding:2px 7px}
+@keyframes crownglow{0%,100%{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}50%{filter:drop-shadow(0 0 7px rgba(255,214,90,.95))}}
+.ysking{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#fff7d6,#ffe7a3);border:1px solid #f5cf5a;font-size:13.5px;line-height:1.5;color:#5a4300}
+.ysking svg{flex:none;width:70px;height:56px}
+.crownyear{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding:12px;border-radius:16px;background:linear-gradient(135deg,#fffaf0,#fff2cf);border:1px solid #f3dca0}
+.crownyear.done{background:linear-gradient(135deg,#fff6d6,#ffe08a);border-color:#f0c040;box-shadow:0 0 0 3px rgba(255,214,90,.35)}
+.crownyear svg{width:100px;height:80px;flex:none}
+.cyt{flex:1;min-width:120px;font-size:14px;font-weight:800;color:#4a3400}
+.crownyear ul{flex-basis:100%;list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12px;color:var(--dim)}
+.crownyear li i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.crownyear li small{color:var(--dim);font-weight:400;margin-left:15px}
+.crownyear li.got{color:#3b2a00}.crownyear li.got i{opacity:1}
+.crownyear li b{color:#0f6b3a}
+.shelfnote{margin-top:10px;font-size:12px;color:var(--dim);line-height:1.5}
+@media (prefers-reduced-motion:reduce){.crown svg{animation:none}}
+.meta{font-size:12.5px;opacity:.82;margin-top:6px;line-height:1.45}
+.body{padding:11px 11px 18px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:17px;
+ padding:15px;margin-bottom:10px}
+.ct{font-size:15px;font-weight:900;margin:0 0 4px}
+.cs{font-size:12px;color:var(--dim);line-height:1.5}
+
+.voy{color:#fff;border:0;overflow:hidden;position:relative;
+ background:radial-gradient(circle at 14% 18%,rgba(255,255,255,.9) 0 1px,transparent 1.6px),
+ radial-gradient(circle at 74% 23%,rgba(255,255,255,.6) 0 1px,transparent 1.5px),
+ radial-gradient(circle at 42% 68%,rgba(255,255,255,.5) 0 1px,transparent 1.4px),
+ radial-gradient(circle at 88% 74%,rgba(255,255,255,.45) 0 1px,transparent 1.4px),
+ linear-gradient(150deg,#111d33 0%,#20395d 48%,#314f78 100%)}
+.vtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.vm{font-size:11.5px;opacity:.7}
+.vt{font-size:17px;font-weight:900;margin-top:3px;line-height:1.25}
+.vs{font-size:11px;font-weight:800;background:rgba(255,255,255,.14);
+ padding:6px 9px;border-radius:999px;white-space:nowrap}
+.route{position:relative;height:96px;margin:12px 2px 4px}
+.line{position:absolute;left:22px;right:30px;top:50px;height:3px;
+ background:rgba(255,255,255,.22);border-radius:999px}
+.fill{position:absolute;left:22px;right:30px;top:50px;height:3px;transform-origin:left center;
+ background:linear-gradient(90deg,#8ed8ff,#fff3a3);border-radius:999px;
+ transform:scaleX(0);transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.earth{position:absolute;left:2px;top:35px;width:32px;height:32px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#b5edff 0 14%,#4daee1 15% 46%,#2c78bd 47%);
+ box-shadow:0 0 16px rgba(102,196,255,.36)}
+.pl{position:absolute;right:0;top:25px;width:54px;height:54px;border-radius:50%;
+ background:radial-gradient(circle at 32% 28%,#ffd99d,#d59262 52%,#9c5a45 100%);
+ box-shadow:0 0 22px rgba(248,179,126,.24)}
+.pl:after{content:'';position:absolute;width:72px;height:16px;left:-9px;top:19px;
+ border:3px solid rgba(255,221,175,.62);border-radius:50%;transform:rotate(-12deg)}
+.rk{position:absolute;top:31px;left:6%;transform:translateX(-50%);font-size:27px;z-index:4;
+ filter:drop-shadow(0 4px 6px rgba(0,0,0,.28));transition:left 1.3s cubic-bezier(.2,.8,.2,1)}
+.pn{position:absolute;right:-1px;bottom:0;font-size:10.5px;font-weight:900}
+.vn{display:flex;justify-content:space-between;gap:10px;align-items:flex-end}
+.vp strong{font-size:22px}
+.vp span{font-size:12px;opacity:.7}
+.vpc{font-size:21px;font-weight:900}
+.vsub{font-size:11.5px;opacity:.72;margin-top:5px}
+.en{margin-top:11px;padding-top:11px;border-top:1px solid rgba(255,255,255,.13);
+ display:flex;justify-content:space-between;align-items:center;gap:10px}
+.enl{font-size:11.5px;opacity:.72}
+.env{font-size:15px;font-weight:900}
+
+.hd{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pill{background:#edf7ff;color:#28679a;border-radius:999px;font-size:12px;font-weight:900;padding:6px 9px}
+.main{margin:11px 0;padding:12px;background:#f7f9fc;border-radius:13px}
+.bk{font-size:16px;font-weight:900}
+.un{font-size:12px;color:var(--dim);margin-top:5px;line-height:1.5}
+.hw{margin-top:10px;padding:11px 12px;background:#fff8e6;border:1px solid #f5e3b8;border-radius:12px}
+.hw small{display:block;font-size:11px;color:#8a6d1f;font-weight:800;margin-bottom:4px}
+.hw b{font-size:15px;color:#6b520f}
+.rowl{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;
+ font-size:13px;padding:9px 0;border-bottom:1px solid #f0f2f5}
+.rowl:last-child{border-bottom:0}
+.lgh{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.lgh .ct{flex:1;text-align:center;margin:0}
+.lgb{width:34px;height:34px;border-radius:10px;border:1px solid #e3e8ef;background:#fff;font-size:18px;font-weight:900;color:var(--ink);cursor:pointer}
+.lgb:disabled{opacity:.3;cursor:default}
+.bdg{min-width:62px;text-align:center;padding:5px 7px;border-radius:8px;background:#f0f4f8;font-weight:900;font-size:11.5px}
+.pt{font-size:12px;color:#64809b;font-weight:800;min-width:44px;text-align:right}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mini{border:1px solid #edf0f4;border-radius:13px;padding:12px;background:#fbfcfd;min-width:0}
+.mini span{display:block;font-size:11px;color:var(--dim);margin-bottom:4px}
+.mini strong{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.note{margin-top:10px;background:#f1f7f4;color:#31664d;border-radius:11px;padding:10px 11px;font-size:12px;line-height:1.5}
+.avg{display:grid;grid-template-columns:88px 1fr 36px;gap:8px;align-items:center;margin-top:10px}
+.avl{font-size:12px;color:#606c7a}
+.avt{height:8px;background:#eef1f4;border-radius:999px;overflow:hidden}
+.avf{height:100%;background:linear-gradient(90deg,#87b9d8,#4f759f);border-radius:999px}
+.avv{text-align:right;font-size:12px;font-weight:900}
+.hi{display:grid;grid-template-columns:40px 1fr 50px;gap:8px;align-items:center;margin-top:10px}
+.him{font-size:11px;color:#687586}
+.hit{height:9px;background:#eef1f4;border-radius:999px;overflow:hidden}
+.hif{height:100%;background:linear-gradient(90deg,#8bb9dc,#526f9e);border-radius:999px}
+.hiv{text-align:right;font-size:11px;font-weight:800}
+.big{font-size:27px;font-weight:900;margin-top:7px}
+.sub{font-size:12px;color:var(--dim);margin-top:4px}
+.sc{display:flex;align-items:flex-end;gap:6px;margin-top:11px}
+.sc strong{font-size:32px;line-height:1}
+.sc span{font-size:13px;color:var(--dim)}
+.boost{display:inline-block;margin-top:9px;padding:6px 10px;border-radius:999px;
+ background:#fff4d8;color:#875a00;font-size:12px;font-weight:900}
+.empty{text-align:center;color:var(--dim);padding:34px 14px;font-size:13px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(4,1fr);
+ background:rgba(255,255,255,.97);border-top:1px solid #dde3ea;
+ padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
+.nav button{border:0;background:transparent;font-family:inherit;font-size:10.5px;
+ color:#6d7885;font-weight:800;min-height:44px;cursor:pointer}
+.nav button b{display:block;font-size:17px;margin-bottom:1px;color:#334f70}
+.foot{text-align:center;font-size:11px;color:var(--dim);margin-top:14px;line-height:1.6}
+.load{text-align:center;padding:70px 20px;color:var(--dim)}
+.ask{display:flex;align-items:center;justify-content:center;gap:8px;
+ background:#FEE500;color:#3c1e1e;padding:15px;border-radius:13px;
+ font-weight:900;font-size:16px;text-decoration:none;margin-bottom:8px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.ask,.call{display:flex;align-items:center;justify-content:center;gap:6px;
+ padding:13px 8px;border-radius:12px;font-weight:800;font-size:14.5px;text-decoration:none}
+.ask{background:#FEE500;color:#3c1e1e}
+.call{background:#fff;border:1px solid var(--line);color:#2c3e50}
+.ask svg,.call svg{width:18px;height:18px}
+.call svg{color:#4a7ba7}
+.clinic{background:#f7fbf8;border:1px solid #d8e8dd}
+.clt{font-size:15px;font-weight:900;margin-bottom:6px}
+.cls{font-size:13px;color:var(--dim);line-height:1.65}
+.clh{font-size:12.5px;font-weight:800;color:#2f6b4a;margin-top:10px;
+ background:#eaf5ee;padding:8px 10px;border-radius:9px;text-align:center}
+.clb{display:block;text-align:center;background:#FEE500;color:#3c1e1e;
+ padding:13px;border-radius:12px;font-weight:900;font-size:14.5px;
+ text-decoration:none;margin-top:11px}
+.cln{font-size:11px;color:var(--dim);text-align:center;margin-top:7px}
+.rpl{margin-top:12px;padding:12px;border-radius:12px;background:#f7f9fc;border:1px solid #e3e9f1}
+.rpl small{display:block;font-size:11px;font-weight:800;color:#4a7ba7;margin-bottom:8px}
+.rmsg{max-width:85%;margin:6px 0}
+.rmsg.me{margin-left:auto;text-align:right}
+.rmsg .rb{display:inline-block;text-align:left;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.55;word-break:break-all}
+.rmsg.me .rb{background:#dcebfb;color:#1f3b5a;border-bottom-right-radius:4px}
+.rmsg.tc .rb{background:#fff;border:1px solid #e3e9f1;color:#2c3e50;border-bottom-left-radius:4px}
+.rmsg .rn{font-size:11px;font-weight:800;color:#4a7ba7;margin-bottom:3px}
+.rmsg .rt{font-size:10.5px;color:#9aa4b1;margin-top:2px}
+.rwait{font-size:11px;color:#9aa4b1;text-align:right;margin:-2px 0 6px}
+.rpl textarea{width:100%;box-sizing:border-box;margin-top:8px;border:1px solid #d5dde8;border-radius:10px;padding:10px;font:inherit;font-size:14px;resize:vertical}
+.rsend{width:100%;margin-top:6px;border:0;border-radius:10px;padding:11px;background:#243b53;color:#fff;font:inherit;font-weight:800;font-size:14px}
+.rsend:disabled{background:#9aa4b1}
+.rnote{font-size:10.5px;color:#9aa4b1;text-align:center;margin-top:6px}
+.ntc{margin-top:10px;padding:12px;background:#eef4fb;border:1px solid #d5e3f2;
+ border-radius:12px;font-size:13.5px;line-height:1.6;color:#2c4a6b}
+.ntc small{display:block;font-size:11px;font-weight:800;color:#4a7ba7;margin-bottom:5px}
+.cmt{margin-top:8px;padding:12px;background:#f2f8f4;border:1px solid #d5e8dc;
+ border-radius:12px;font-size:13.5px;line-height:1.6;color:#2f5a44}
+.cmt small{display:block;font-size:11px;font-weight:800;color:#3d7a5a;margin-bottom:5px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.pics.one{grid-template-columns:1fr}
+.pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;display:block;cursor:zoom-in}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;display:flex;
+ align-items:center;justify-content:center;padding:12px}
+.zoom img{max-width:100%;max-height:100%;border-radius:6px}
+.zh{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));
+ text-align:center;color:#fff;font-size:12.5px;opacity:.85;padding:0 16px}
+.alarm{background:#fff5f5;border:2px solid #f5b5b7;border-radius:15px;padding:12px 13px;margin-bottom:10px}
+.alt{font-size:14.5px;font-weight:900;color:#c4292f;margin-bottom:8px}
+.alb{display:flex;flex-wrap:wrap;gap:6px}
+.alb button{border:1px solid #f0c8ca;background:#fff;color:#7a2a2d;font-family:inherit;font-size:12.5px;
+ font-weight:800;padding:7px 10px;border-radius:999px;cursor:pointer}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:10px -2px 0;padding:2px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;position:relative;border:1px solid var(--line);background:#fff;color:#4a5563;
+ font-family:inherit;font-size:12.5px;font-weight:800;padding:7px 11px;border-radius:999px;cursor:pointer}
+.chip.on{background:#253e62;border-color:#253e62;color:#fff}
+.dot{position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;
+ background:#e5484d;border:2px solid #fff}
+.dot[hidden]{display:none}
+.nav button{position:relative}
+.nav button.on{color:#253e62}
+.nav button.on b{transform:scale(1.12)}
+/* 클리닉 · 노하우 · 경시 수업 안내 — 위아래로 한 칸씩 (2026-11-02 원장님: 좌우 반씩 → 상하) */
+.duo{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
+.duo>.c{margin-bottom:0}
+.golink2{width:100%;text-align:left;font-family:inherit;cursor:pointer;color:inherit}
+.khw{background:#fff8f0;border:1px solid #f3d9bf}
+.khw .clh{color:#9a4b12;background:#fdebd9}
+.khl{margin-top:8px;white-space:pre-line;color:#9a4b12;font-weight:700;line-height:1.6}
+/* 신청 단추를 칸 오른쪽 안에 작게 (2026-11-02 원장님) · 노하우 반은 옆으로 나란히 */
+.crow{display:flex;align-items:center;gap:10px}
+.cmain{flex:1;min-width:0}
+.clb.side{flex:none;margin-top:0;padding:0 14px;min-height:44px;display:flex;align-items:center;font-size:14px}
+.khcols{display:flex;gap:12px}
+.khcols .khl{flex:1;min-width:0}
+.ksw{background:#f3f6ff;border:1px solid #c9d6f5}
+.ksw .khl{color:#2d4a8a}
+.left .duo{display:none}
+/* 학원 일정 달력 (2026-11-05 원장님: 구글 캘린더 '소마'·'소마앤하이스트' → 홈 달력 카드) */
+.scal .sch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.scal .sct{font-size:16px;font-weight:900;color:#253e62}
+.scal .scm{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:800;color:#253e62}
+.scal .scm button{border:1px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;font-size:16px;
+ font-family:inherit;color:#253e62;cursor:pointer}
+.scal .scm button:disabled{opacity:.3}
+.scg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.scg .w{font-size:11px;font-weight:800;color:#8a94a3;padding:2px 0}
+.scg .w.su,.scg .su b{color:#d64545}.scg .w.sa,.scg .sa b{color:#2f6fd0}
+.scg .d{border:0;background:none;font-family:inherit;padding:4px 0 5px;border-radius:9px;cursor:pointer;min-height:38px;
+ display:flex;flex-direction:column;align-items:center;gap:3px}
+.scg .d b{font-size:13.5px;font-weight:700;color:#333}
+.scg .d.x{visibility:hidden}
+.scg .d.td b{background:#253e62;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px}
+.scg .d.ev{background:#fff4e8}
+.scg .d.ev i{width:6px;height:6px;border-radius:50%;background:#ff7a2f}
+.scg .d.on{outline:2px solid #ff7a2f}
+.scl{margin-top:9px;border-top:1px solid var(--line);padding-top:8px}
+.scl .slh{font-size:12.5px;font-weight:800;color:#8a94a3;margin-bottom:4px}
+.scl .sli{display:flex;gap:9px;padding:5px 0;font-size:14px;line-height:1.4}
+.scl .sli span{flex:none;min-width:74px;color:#9a4b12;font-weight:800;font-size:13px}
+.scl .sli em{font-style:normal;color:#8a94a3;font-size:12px;margin-left:4px}
+.scl .none{font-size:13px;color:#8a94a3;padding:4px 0}
+
+.view[hidden]{display:none}
+/* 연산왕 인증 달력 */
+.ysbar{height:10px;border-radius:999px;background:#e8ecf2;overflow:hidden;margin-top:10px}
+.ysbar i{display:block;height:100%;background:linear-gradient(90deg,#f5b400,#ff7a00);border-radius:999px}
+.ysn{margin-top:6px;font-size:14px;color:#334}
+.ysn b{font-size:20px;color:#253e62}
+.ysstep{margin-top:12px;padding:12px;border-radius:14px;background:#fff8e1;border:1px solid #f5d77a;font-size:14px;line-height:1.55}
+.yslink{border:0;background:none;padding:4px 2px;font:inherit;color:#1a5fb4;text-decoration:underline;cursor:pointer}
+.yhome{margin-bottom:10px;padding:13px 14px;border-radius:15px;background:#fff4ec;border:2px solid #ff8a3d;cursor:pointer;color:#5a2a10}
+.yht{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;font-weight:900}
+.yht em{flex:none;font-style:normal;font-size:12px;font-weight:800;background:#f2545b;color:#fff;border-radius:8px;padding:2px 8px}
+.yhs{margin-top:5px;font-size:13px;color:#7a4a2a}.yhs b{font-size:16px;color:#c2410c}
+.yhome .ysbar{margin-top:9px;height:8px}
+.yhb{margin-top:10px;padding:11px;border-radius:12px;text-align:center;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ff8a3d,#f2545b)}
+.yhb.ok{background:#e3f6ea;color:#0f6b3a;border:1px solid #9fd9b3}
+.ysbtn{display:block;width:100%;margin-top:12px;min-height:52px;border:0;border-radius:14px;background:linear-gradient(135deg,#ff8a3d,#f2545b);color:#fff;font-family:inherit;font-size:16px;font-weight:800;box-shadow:0 4px 12px rgba(242,84,91,.25)}
+.ysbtn.done{background:#e3f6ea;color:#0f6b3a}
+.ysbtn:disabled{opacity:.6}
+.yscover{margin-top:8px;font-size:12.5px;color:var(--dim);text-align:center}
+.yscover a{color:#2c5f8a}
+.ysing,.ysok,.yserr{margin-top:10px;padding:9px 12px;border-radius:10px;font-size:13.5px}
+.ysing{background:#eef3f9;color:#253e62}.ysok{background:#e3f6ea;color:#0f6b3a}.yserr{background:#fdecec;color:#b42318}
+.ysh,.ysw{display:grid;grid-template-columns:repeat(7,1fr) 36px;gap:4px;margin-top:4px}
+.ysh{margin-top:10px;font-size:11.5px;color:var(--dim);text-align:center}
+.ysd{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:46px;padding:3px 0;font-family:inherit;color:var(--ink)}
+.ysd span{display:block;font-size:11.5px;color:var(--dim)}
+.ysd b{display:block;font-size:16px;line-height:20px;min-height:20px}
+.ysd{position:relative;overflow:visible}
+.ysd .stamp{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-18px 0 0 -20px;pointer-events:none;mix-blend-mode:multiply;opacity:.95}
+.ysd.ok span{position:absolute;left:4px;top:2px;font-size:10px;z-index:1}
+.ysd .stamp.pop{animation:stampin .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stampin{0%{transform:scale(2.2);opacity:0}60%{transform:scale(.92);opacity:1}100%{transform:scale(1);opacity:.95}}
+@media (prefers-reduced-motion:reduce){.ysd .stamp.pop{animation:none}}
+.ysd.out{visibility:hidden}
+.ysd.fut{background:#f7f8fa}
+.ysd.today{border:2px solid #253e62}
+.ysd.ok{background:#fffdf7;border-color:#f1d9d5}
+.ysd.no{background:#fdecec}
+.ysx{font-size:11px;font-weight:800;color:#b42318}
+.yswk{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#8a6a00}
+.ysview{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+.ysvi{background:#fff;border-radius:16px;max-width:460px;width:100%;overflow:hidden}
+.ysvt{display:flex;justify-content:space-between;padding:10px 14px;font-weight:800}
+.ysvp{min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--dim);background:#f3f5f8}
+.ysvp img{display:block;width:100%;height:auto}
+/* 노하우 행성 정복 */
+.kmap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+.kpl{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.25);border-radius:13px;padding:9px 2px 7px;text-align:center}
+.kpl.got{background:rgba(255,255,255,.18);border:1px solid rgba(255,233,160,.7);box-shadow:0 0 14px rgba(255,220,130,.25)}
+.kpi{font-size:26px;line-height:1.15}.kpl:not(.got) .kpi{filter:grayscale(1);opacity:.35}
+.kpn{font-size:11px;font-weight:800;margin-top:3px}.kpd{font-size:10px;opacity:.75}
+.krw{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;padding:7px 0}
+.kcp{font-size:12px;color:var(--dim);white-space:nowrap}
+.kun{font-size:12px;color:var(--dim);line-height:1.6}
+.kli{border-top:1px solid var(--line);padding:6px 0}.kli:first-of-type{border-top:0}
+.kcm{font-size:13px;margin-top:4px;line-height:1.55}
+.kcm b,.kan b{display:block;font-size:12px;margin-bottom:2px}
+.kan{margin-top:6px;padding:8px 10px;background:#eef6ff;border-left:4px solid #4c8bf5;border-radius:8px;font-size:13.5px;line-height:1.6;color:#1f2933}
+.kan b{color:#1c5fd1}
+/* 진단 결과 접기 (2026-11-18 원장님) */
+details.dgf>summary{list-style:none;cursor:pointer}
+details.dgf>summary::-webkit-details-marker{display:none}
+details.dgf>summary .ct{display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.dgf>summary .ct i{font-style:normal;font-size:12px;font-weight:700;color:#8a94a6;white-space:nowrap}
+details.dgf[open]>summary .ct i .o{display:none}details.dgf:not([open])>summary .ct i .c{display:none}
+/* 경시 과제 — 눈에 띄게 (2026-11-04 원장님) */
+.hwnow{background:#fff4e8;border:2px solid #ff9a4d;border-radius:17px;padding:14px 16px;margin-bottom:12px}
+.hwnow .hwh{font-size:15px;font-weight:900;color:#c2410c}
+.hwnow .hwh span{font-size:12px;font-weight:700;color:#9a6b4a;margin-left:6px}
+.hwnow .hwb{font-size:19px;font-weight:900;color:#1f2933;line-height:1.5;margin-top:6px;word-break:keep-all}
+.khw{margin-top:6px;padding:8px 10px;background:#fff4e8;border-left:4px solid #ff9a4d;border-radius:8px;font-size:15px;font-weight:800;color:#1f2933;line-height:1.5}
+.khw b{display:block;font-size:12.5px;color:#c2410c;margin-bottom:2px}
+/* 경시 — 성대경시 기출 점수 */
+.qpast{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 4px}
+.qpc{border:1px dashed var(--line);border-radius:12px;padding:7px 2px;text-align:center;font-size:11px;color:var(--dim)}
+.qpc.got{border:1px solid #9fb3c8;background:#f0f4f8;color:var(--ink)}.qpc b{display:block;font-size:16px}
+.tsea{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0;padding:8px;border-radius:12px;background:linear-gradient(180deg,#d9f1ff,#b9e3fb)}
+.tis{border-radius:10px;padding:6px 2px;text-align:center;font-size:11px;line-height:1.3;background:rgba(255,255,255,.55)}
+.tis .tic{font-size:22px}.tis.got{background:#fff8dc;border:1px solid #f0c75e}.tis.now{background:#fff;border:2px solid #2f80ed}
+.tis.fog{opacity:.6}.tis .tip{font-weight:800;color:#2f80ed}.tis .tik{color:#7b8794;font-size:10px}
+.tkey{margin:6px 0;padding:7px 10px;border-radius:9px;background:#fff8e1;color:#7c5e10;font-weight:700;font-size:13px}
+.qbk{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.qbk:first-of-type{border-top:0;padding-top:0;margin-top:4px}
+.qbar{height:8px;border-radius:5px;background:#e4e7eb;overflow:hidden;margin:6px 0}.qbar i{display:block;height:100%;background:#4c8bf5}
+.qlv{display:grid;grid-template-columns:auto 60px 1fr 38px;gap:5px 8px;align-items:center;font-size:12.5px;margin-top:8px}
+.qlv .qbar{margin:0;height:7px}
+/* 경시 진단 테스트 결과 */
+.dsc{display:flex;align-items:baseline;gap:6px;margin:10px 0 2px}.dsc b{font-size:30px;color:#2f80ed}.dsc span{color:var(--dim);font-size:13px}
+.dlb{font-size:12.5px;font-weight:800;color:#486581;margin-top:12px}
+.dmsg{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f0f6ff;font-size:13.5px;line-height:1.7}
+.dmsg .g{color:#1f7a3d}.dmsg .w{color:#c0392b}
+.qlv .qbar i.w{background:#f2994a}
+.mv{display:block;text-decoration:none;background:#243b53;color:#fff;border-radius:15px;
+ padding:13px 15px;margin-bottom:10px;box-shadow:0 6px 18px rgba(36,59,83,.22)}
+.mv b{display:block;font-size:15px}
+.mv span{display:block;font-size:12px;opacity:.8;margin-top:3px}
+.golink{display:flex;width:100%;justify-content:space-between;align-items:center;cursor:pointer;
+ font-family:inherit;font-size:14px;font-weight:800;color:var(--ink);text-align:left}
+.golink b{font-size:20px;color:#8a96a6}
+.bye{background:#fff;border:2px solid #d9e2ec;border-radius:17px;padding:16px;margin-bottom:10px;font-size:13.5px;line-height:1.7;color:#334f70}
+.bye b{display:block;font-size:16px;color:#18212b;margin-bottom:4px}
+.left #s1,.left .rpl,.left .mv,.left .clinic{display:none}
+/* 홈 최근 수업 보기 (2026-11-04 원장님): 주황 카드 큰 제목 + 아래 [정규][경시][노하우][클리닉] 단추, '수업 보기 ›'는 늘 아랫줄 */
+.lcard{background:linear-gradient(135deg,#ff7a2f 0%,#ffa53d 100%);color:#fff;border-radius:17px;padding:15px 14px 14px;margin-bottom:10px;
+ box-shadow:0 6px 18px rgba(255,122,47,.35);animation:lglow 2.6s ease-in-out infinite}
+.lcard.hot{animation:lglowHot 1.3s ease-in-out infinite}
+.lcard .lct{font-size:19px;font-weight:900}
+.lcard .lct .new{background:#fff;color:#e5484d}
+.lcard .lcs{font-size:12.5px;opacity:.95;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ltabs{display:flex;gap:7px;margin-top:11px}
+.ltabs button{flex:1 1 0;min-width:0;min-height:52px;border:0;background:#fff;color:#d9571a;border-radius:12px;font-family:inherit;
+ font-weight:900;font-size:14px;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px;padding:7px 4px;line-height:1.3}
+.ltabs button span{font-size:16px}
+.ltabs button small{flex-basis:100%;font-size:11.5px;font-weight:700;color:#e8661e}
+/* 최근 수업 바로가기 — 홈 맨 위, 눈에 띄는 주황색 + 은은한 반짝임(새 수업이면 더 강하게) */
+.lbtn{display:flex;width:100%;align-items:center;gap:12px;border:0;cursor:pointer;text-align:left;font-family:inherit;
+ background:linear-gradient(135deg,#ff7a2f 0%,#ffa53d 100%);color:#fff;border-radius:17px;padding:15px 16px;margin-bottom:10px;
+ box-shadow:0 6px 18px rgba(255,122,47,.35);animation:lglow 2.6s ease-in-out infinite}
+.lbtn.hot{animation:lglowHot 1.3s ease-in-out infinite}
+.lbtn .li{font-size:30px;line-height:1}
+.lbtn .lt{flex:1;min-width:0}
+.lbtn .lt b{display:block;font-size:17px;font-weight:900}
+.lbtn .lt .ls{display:block;font-size:12.5px;opacity:.95;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbtn .lg{background:#fff;color:#e8661e;font-weight:900;font-size:13px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.lbtn .new{background:#fff;color:#e5484d}
+@keyframes lglow{0%,100%{box-shadow:0 6px 18px rgba(255,122,47,.35)}50%{box-shadow:0 6px 26px rgba(255,122,47,.7)}}
+@keyframes lglowHot{0%,100%{transform:scale(1);box-shadow:0 6px 18px rgba(255,122,47,.4)}50%{transform:scale(1.025);box-shadow:0 0 0 6px rgba(255,165,61,.35),0 8px 28px rgba(255,122,47,.75)}}
+.nav button.hot b{animation:nbounce 1.2s ease-in-out infinite}
+@keyframes nbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.chip em{font-style:normal;font-size:10px;font-weight:900;margin-left:4px;padding:1px 5px;border-radius:999px;background:#ff8a3d;color:#fff}
+.chip.on em{background:#fff;color:#e8661e}
+@media (prefers-reduced-motion:reduce){.lbtn,.lbtn.hot,.nav button.hot b{animation:none}}
+.spc{color:#fff;border:0;background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.8) 0 1px,transparent 1.6px),
+ radial-gradient(circle at 80% 30%,rgba(255,255,255,.5) 0 1px,transparent 1.5px),
+ linear-gradient(150deg,#1b1640 0%,#36306e 55%,#5a4a92 100%)}
+.spc.small{opacity:.88}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;margin:14px 0 4px}
+.itm{background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.25);border-radius:13px;
+ padding:9px 2px 7px;text-align:center}
+.itm .ie{font-size:28px;line-height:1.1;filter:grayscale(1);opacity:.28}
+.itm .in{font-size:10.5px;font-weight:800;margin-top:4px;opacity:.6}
+.itm.got{background:rgba(255,255,255,.18);border:1px solid rgba(255,233,160,.7);
+ box-shadow:0 0 14px rgba(255,220,130,.25)}
+.itm.got .ie{filter:none;opacity:1}
+.itm.got .in{opacity:1}
+.kmsg{font-size:12.5px;margin-top:10px;opacity:.85;line-height:1.5}
+.kmsg.done{opacity:1;font-weight:900;color:#ffe58a}
+/* 클리닉 우주 여행 — 단계별 쿠폰 줄 */
+.stgs{margin-top:12px;display:grid;gap:6px}
+.stg{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:11px;
+ background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.25);font-size:12.5px}
+.stg.ok{background:rgba(255,255,255,.16);border:1px solid rgba(255,233,160,.7)}
+.stg b{margin-left:3px}
+.cp{font-size:11.5px;font-weight:800;opacity:.7;white-space:nowrap}
+.cp.now{opacity:1;color:#ffe58a;animation:blink 1.4s ease-in-out infinite}
+.cp.got{opacity:1}
+@keyframes blink{50%{opacity:.45}}
+.kmsg b{color:#ffe58a}
+.char{display:block;width:100%;max-width:230px;height:auto;margin:6px auto 0;overflow:visible}
+.char.coll{max-width:340px}
+.char .pop{transform-box:fill-box;transform-origin:center;animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
+.char.done{filter:drop-shadow(0 0 14px rgba(255,225,120,.75))}
+@keyframes pop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.stars{display:flex;align-items:center;gap:10px;margin-top:10px}
+.stars .sv{font-size:20px;font-weight:900;white-space:nowrap}
+.stars .bar{flex:1;height:10px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden}
+.stars .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ffd54a,#ffb300)}
+.stars .nx{font-size:11.5px;font-weight:800;white-space:nowrap;opacity:.85}
+.itm .in{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.krow{padding:11px 0;border-bottom:1px solid #f0f2f5}
+.krow:last-child{border-bottom:0}
+.kh{display:flex;align-items:center;gap:7px;font-size:13px}
+.kh span{color:var(--dim);font-size:12px}
+.kh .bdg{margin-left:auto;min-width:auto;color:var(--ink)}
+.kh .pt{min-width:auto}
+.kd{font-size:12.5px;color:#4a5563;margin-top:5px}
+.kget{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:999px;background:#efeaff;
+ color:#4b3a8f;font-weight:800;font-size:11.5px}
+.nav .dot{top:4px;right:calc(50% - 18px)}
+.new{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:#e5484d;
+ color:#fff;font-size:10px;font-weight:800;letter-spacing:.3px;vertical-align:middle;line-height:16px}
+/* 2027 겨울특강 사전 신청 (parent/Winter.js, 2026-11-18 원장님) */
+.wthead{background:linear-gradient(135deg,#1b3a8a,#3b6fd8);color:#fff;border-radius:14px;padding:14px;text-align:center;font-size:19px;font-weight:900;line-height:1.35}
+.wthead small{display:block;font-size:11.5px;opacity:.85;letter-spacing:1px}
+.wthead span{display:block;font-size:12.5px;font-weight:600;opacity:.92;margin-top:2px}
+.wtnote{background:#fff7e6;border:1.5px solid #ffb84d;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.6;color:#5a3d00}
+.wtse{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.wtse b{font-size:18px;color:#1b3a8a}
+.wtse em{font-style:normal;font-weight:900;color:#d9571a;font-size:14.5px}
+.wtday{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.wtday span{background:#eef2fb;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;color:#334f70}
+.wtsub{border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:10px;background:#fff}
+.wtsub.mine{border:2px solid #2f9e44;background:#f1fbf4}
+.wtsub h3{margin:0 0 7px;font-size:16px}
+.wtsub select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;padding:0 8px;background:#fff}
+.wtsub p{margin:7px 0 0;font-size:12.5px;color:#4a5563;line-height:1.55}
+.wtrow{display:flex;justify-content:flex-end;margin-top:9px}
+.wtdone{background:#e9f8ee;border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:800;color:#1f7a3a;line-height:1.5;display:flex;align-items:center;gap:10px}
+.wtdone span{flex:1}
+.wtdone small{display:block;font-weight:600;color:#4b7d5a;font-size:12px}
+.wtsub .wsch{font-size:13px;color:#d9571a;font-weight:800;margin:-3px 0 4px}
+.wtsub .wsch small{display:block;color:var(--dim);font-weight:600;font-size:12px}
+.wtc{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-top:6px;cursor:pointer;background:#fff}
+.wtc input{margin:3px 0 0;flex:none;width:17px;height:17px;accent-color:#2f6fed}
+.wtc div{flex:1;min-width:0}
+.wtc b{font-size:15px}
+.wtc .rec{color:#e03131;font-weight:900;font-size:13px;margin-left:6px}
+.wtc p{margin:3px 0 0;font-size:12px;color:#4a5563;line-height:1.5;display:none}
+.wtc.on{border:1.5px solid #2f6fed;background:#f3f7ff}
+.wtc.on p{display:block}
+.wtask{display:flex;align-items:center;gap:10px;background:#f3f7ff;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13.5px;line-height:1.5;color:#253e62}
+.wtask span{flex:1;font-weight:700}
+.wtask small{display:block;font-weight:600;color:#4a6a96;font-size:12px}
+.wtask button{flex:none;min-height:40px;border:0;border-radius:10px;padding:0 12px;font-family:inherit;font-weight:900;font-size:14px;background:#1b3a8a;color:#fff;cursor:pointer}
+.wtask button:disabled{background:#dfe3e9;color:#7a8593}
+.wtwarn{background:#fff4e6;border:1.5px solid #ff922b;border-radius:10px;padding:9px 11px;margin-top:8px;font-size:12.5px;line-height:1.55;color:#7a3e00}
+.wtfee{border:2px solid #1b3a8a;border-radius:12px;padding:11px 13px;margin-top:10px;background:#fff}
+.wtfee>b{display:block;font-size:15px;color:#1b3a8a;margin-bottom:4px}
+.wtfr{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;font-size:14.5px;border-bottom:1px dashed #e3e7ee}
+.wtfr small{color:var(--dim);font-size:12px}
+.wtfr em{font-style:normal;font-weight:900;font-size:17px;color:#1b3a8a}
+.wtfr.tot em{color:#d9571a}
+.wtbank{margin-top:9px;background:#fff7e6;border:1.5px solid #ff9f1c;border-radius:10px;padding:8px;text-align:center;line-height:1.45}
+.wtbank small{display:block;font-size:12px;font-weight:800;color:#9a5b00}
+.wtbank b{display:block;font-size:17px;color:#18212b}
+.wtbank span{font-size:13px;color:#4a5563}
+.wtg{margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.wtg>b{display:block;font-size:15px;margin-bottom:8px}
+.wtgr{display:flex;gap:8px}
+.wtgb{flex:1;min-height:44px;border:1.5px solid #1b3a8a;border-radius:10px;background:#fff;color:#1b3a8a;font-family:inherit;font-weight:900;font-size:15px;cursor:pointer}
+.wtgb.on{background:#1b3a8a;color:#fff}
+#wt_guide img{display:block;width:100%;height:auto;margin-top:10px;border-radius:8px;border:1px solid var(--line)}
+.wthome{display:block;width:100%;text-align:left;font-family:inherit;cursor:pointer;border:0;border-radius:16px;padding:14px 16px;margin-bottom:10px;color:#fff;
+ background:linear-gradient(135deg,#1b3a8a,#3b6fd8);box-shadow:0 6px 16px rgba(27,58,138,.25)}
+.wthome.ok{background:linear-gradient(135deg,#2f9e44,#51cf66)}
+.wthome.end{background:#eef1f5;color:#4a5563;box-shadow:none}
+.wthome b{display:block;font-size:16.5px}
+.wthome span{display:block;font-size:13px;opacity:.92;margin-top:3px}
+/* 2027 수강신청 (parent/Sugang.js, 2026-11-13 원장님) */
+/* 아래 탭 [2027 수강신청]을 진하게 (2026-11-13 원장님) */
+.nav button#nb-sg{background:#1c4fd1;color:#fff;border-radius:12px;margin:0 2px}
+.nav button#nb-sg b{color:#fff}
+.nav button#nb-sg.on{background:#0f2f86}
+.sgnow{background:#eef4ff;border-radius:12px;padding:11px 13px;margin-top:10px;font-size:14.5px;line-height:1.55;color:#253e62}
+.sgnow b{color:#1c4fd1}
+.sghint{font-size:12.5px;color:var(--dim);margin-top:10px;line-height:1.5}
+.sgr{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:11px 12px 11px 14px;margin-top:8px;background:#fff}
+.sgm{flex:1;min-width:0}
+.sgm b{display:block;font-size:17px;color:var(--ink)}
+.sgm span{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+.sgm span em{font-style:normal;font-weight:900;color:#1c4fd1}
+.sgr.mine{border:2px solid #2f9e44;background:#f1fbf4}
+.sgr.mine .sgm b{color:#1f7a3a}
+.sgr.full{background:#f5f6f8}
+.sgr.full .sgm span em{color:#c92a2a}
+.sgbtn{flex:none;min-width:78px;min-height:44px;border:0;border-radius:12px;font-family:inherit;font-weight:900;font-size:15px;background:#2f6fed;color:#fff;cursor:pointer}
+.sgbtn:disabled{background:#dfe3e9;color:#7a8593;cursor:default}
+.sgbtn.cx{background:#fff;color:#c92a2a;border:1.5px solid #e03131}
+.sgdone{background:#e9f8ee;border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:800;color:#1f7a3a;line-height:1.55}
+.sgdone small{display:block;font-weight:600;color:#4b7d5a;font-size:12.5px}
+.sgend{background:#f5f6f8;border-radius:12px;padding:12px 14px;margin-top:12px;color:#4a5563;line-height:1.55;font-size:14px}
+.sghome{display:block;width:100%;text-align:left;font-family:inherit;cursor:pointer;border:0;border-radius:16px;padding:14px 16px;margin-bottom:10px;color:#fff;
+ background:linear-gradient(135deg,#2f6fed,#5b8cff);box-shadow:0 6px 16px rgba(47,111,237,.25)}
+.sghome.ok{background:linear-gradient(135deg,#2f9e44,#51cf66);box-shadow:0 6px 16px rgba(47,158,68,.22)}
+.sghome.end{background:#eef1f5;color:#4a5563;box-shadow:none}
+.sghome b{display:block;font-size:16.5px}
+.sghome span{display:block;font-size:13px;opacity:.92;margin-top:3px}
+/* 2027 시간표 안내 (학부모·선생님 앱 같게) */
+.sghead{background:#2f6fed;color:#fff;border-radius:14px;padding:14px;text-align:center;font-size:19px;font-weight:900;line-height:1.35}
+.sghead small{display:block;font-size:11.5px;opacity:.85;letter-spacing:1px}
+.sghead span{display:block;font-size:12.5px;font-weight:600;opacity:.9}
+.sgnote{border:2px solid #ff9f1c;border-radius:14px;padding:11px 12px;margin-top:10px;font-size:13.5px;line-height:1.6}
+.sgnote>b{display:block;font-size:15px;margin-bottom:4px}
+.sgnote p{margin:6px 0 0}
+.sgnote em{font-style:normal;font-weight:900;color:#c26a00;margin-right:6px}
+.sgnote strong{color:#d9480f}
+.sgslot{display:inline-block;background:#fff1d6;color:#9a5b00;border-radius:8px;padding:2px 8px;margin:4px 4px 0 0;font-weight:800;font-size:12.5px}
+.sgwrap{overflow-x:auto;margin:8px -4px 0}
+.sgt{width:100%;min-width:300px;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.sgt th{background:#2f6fed;color:#fff;font-size:13px;border-radius:8px;padding:5px 0}
+.sgt th.tm{background:#223a5e;width:38px}
+.sgt td{vertical-align:top;background:#f7f9fc;border-radius:8px;padding:2px}
+.sgt td.tm{background:#223a5e;color:#fff;text-align:center;vertical-align:middle;font-size:11.5px;font-weight:800;line-height:1.3}
+.sgt td.tm small{display:block;font-size:10px;font-weight:500;opacity:.85}
+.sgc{display:block;border-radius:6px;padding:4px 1px;margin:2px 0;text-align:center;font-size:11.5px;font-weight:800;line-height:1.2;font-style:normal;word-break:keep-all}
+.sgc i{display:block;font-style:normal;font-size:9.5px}
+.sgc .sgn{display:block;font-style:normal;font-size:10px;font-weight:700;opacity:.85;letter-spacing:-.2px}
+.sgc .sgn.full{color:#c92a2a;opacity:1}
+.sgsat .sgc .sgn{display:inline;margin-left:3px}
+.sgc.g6{background:#fde7ef;color:#b03a68}.sgc.g7{background:#fff1d6;color:#9a5b00}.sgc.e1{background:#e3f4e6;color:#23763a}
+.sgc.e2{background:#e6efff;color:#2556b8}.sgc.e3{background:#efe7ff;color:#6a3fc0}.sgc.sp{background:#eceff3;color:#3d4656}
+.sgg{display:flex;gap:10px;border-top:1px solid #e8ecf2;padding:9px 0}
+.sgg:first-of-type{border-top:0}
+.sgg>b.sgc{flex:none;width:52px;height:30px;line-height:22px;font-size:13.5px;margin:0}
+.sgg>div{flex:1;min-width:0}
+.sgg p{margin:0 0 3px;font-size:13.5px;color:#4a5563;line-height:1.5}
+.sgg p b{color:#18212b;margin-right:4px}
+.sgsat{display:flex;align-items:center;gap:8px;background:#f7f9fc;border-radius:8px;padding:6px;margin:3px 3px 0}
+.sgsat>b{flex:none;background:#223a5e;color:#fff;border-radius:7px;padding:5px 8px;font-size:13px;text-align:center;line-height:1.25}
+.sgsat>b small{display:block;font-size:10.5px;font-weight:600;opacity:.9}
+.sgsat>div{display:flex;flex-wrap:wrap;gap:4px}
+.sgsat .sgc{display:inline-block;margin:0;padding:5px 8px}
+.sgsoon{background:linear-gradient(135deg,#ff8a3d,#ff6b6b);color:#fff;border-radius:16px;padding:18px 16px;margin-bottom:10px;text-align:center;font-size:19px;font-weight:800;line-height:1.5;box-shadow:0 6px 16px rgba(255,107,107,.25)}
+.sgsoon b{font-size:23px;font-weight:900}
+.sgsoon small{display:block;font-size:13px;font-weight:600;opacity:.95;margin-top:8px}
+.sgsoon small b{font-size:13px}
+</style>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:9999;background:#FFF4D6;color:#7A4B00;border-bottom:1px solid #E8C877;padding:6px 12px;font:600 14px/1.4 system-ui,sans-serif;text-align:center">시험용 새 앱 (빠른 서버) — 여기서 저장한 것은 지금 쓰시는 앱에 들어가지 않습니다</div>
+<div id="app" class="app"><div class="load">항해 기록을 불러오는 중…</div></div>
+
+<script>
+var TOKEN = String(new URLSearchParams(location.search).get('t') || '').replace(/[^w-]/g, '').slice(0, 80);
+var WRAPPED = true;
+// 예전 링크(script.google.com)로 바로 연 경우 → 알림이 되는 새 주소로 안내
+var NEWURL = 'https://aim7938-web.github.io/SOMA/?t=' + encodeURIComponent(TOKEN);
+
+google.script.run.withSuccessHandler(draw).withFailureHandler(function(e){
+  document.getElementById('app').innerHTML =
+    '<div class="load">'+esc(e.message||e).replace(/\n/g,'<br>')+'</div>';
+}).getVoyage(TOKEN);
+
+function draw(d){
+  N = seen(d);
+  D = d;
+  var pct = Math.round(d.진행률*100);
+  var 남은 = Math.max(0, Math.round((d.목표-d.점수)*10)/10);
+  var ntImp = '';   // 중요 공지만 따로 — 연산왕 카드를 그 바로 아래에 둠 (2026-11-05 원장님)
+  var nt = (d.공지||[]).map(function(x){
+    // 공지: 제목만 보이고 누르면 본문이 펼쳐짐 (2026-11-04 원장님)
+    // 그림이 있는 공지는 펼칠 때 그림을 불러와 본문 아래에 (2026-11-05 원장님)
+    return '<div class="nt fold'+(x.중요?' imp':'')+'"'+(x.그림?' data-img="'+esc(x.그림)+'"':'')+' onclick="ntOpen(this)">'+
+      (x.중요?'<div class="ntg">중요</div>':'')+
+      '<div class="ntt">'+(x.그림?'🖼️ ':'')+esc(x.제목)+(N.공지?NEW:'')+'<span class="ntv"></span></div>'+
+      '<div class="ntb">'+esc(x.내용).replace(/\n/g,'<br>')+(x.그림?'<div class="nti">그림을 불러오는 중…</div>':'')+'</div></div>';
+  }).filter(function(h,i){ if(d.공지[i].중요){ ntImp+=h; return false; } return true; }).join('');
+  var L = d.수업목록||[];
+  var K = d.클리닉;
+  var lessonNew = L.some(function(x){return N.L[x.날짜];});
+  var chips = L.length>1 ? '<div class="chips" id="chips">'+L.map(function(x,i){
+    return '<button class="chip'+(i===0?' on':'')+'" data-i="'+i+'" onclick="pick('+i+')">'+
+      esc(md(x.날짜))+(i===0?'<em>최근</em>':'')+(N.L[x.날짜]?'<i class="dot"></i>':'')+'</button>';
+  }).join('')+'</div>' : '';
+
+  // 새 소식 알림 띠
+  var news = [];
+  var newL = [];
+  L.forEach(function(x,i){ if(N.L[x.날짜]) newL.push(i); });
+  newL.slice(0,3).forEach(function(i){ news.push('<button onclick="pick('+i+',1)">📘 '+esc(md(L[i].날짜))+' 수업</button>'); });
+  if(newL.length>3) news.push('<button onclick="go(\'s2\')">외 '+(newL.length-3)+'회</button>');
+  if(N.평가) news.push('<button onclick="go(\'s4\')">✓ 권별평가</button>');
+  if(N.클리닉) news.push('<button onclick="show(\'clinic\')">⭐ 클리닉</button>');
+  if(N.공지) news.push('<button onclick="go(\'top\')">📢 공지</button>');
+  var newCnt = newL.length+(N.평가?1:0)+(N.클리닉?1:0)+(N.공지?1:0);
+  var alarm = news.length ? '<div class="alarm" id="alarm"><div class="alt">🔔 새 소식 '+newCnt+'개</div>'+
+    '<div class="alb">'+news.join('')+'</div></div>' : '';
+
+  var mx=0; d.기록.forEach(function(r){mx=Math.max(mx,r.점수,r.목표);});
+  var hist = d.기록.map(function(r){
+    var w = mx? Math.round(r.점수/mx*100):0;
+    return '<div class="hi"><div class="him">'+esc(r.월)+'</div>'+
+      '<div class="hit"><div class="hif" style="width:'+w+'%"></div></div>'+
+      '<div class="hiv">'+esc(String(r.점수))+'P</div></div>';
+  }).join('');
+
+  var km = K&&K.달[0];
+  // 클리닉 시간: '클리닉' 공지의 요일·시간 줄, 공지가 없으면 기본 시간
+  var clinicTime = khTime(d.클리닉공지&&d.클리닉공지.내용, '수요일 3시 · 금요일 3시 · 금요일 5시');
+  // 최근 수업 바로가기 (홈 맨 위) — 어머님들이 잘 못 찾으셔서 눈에 띄는 색 + 반짝임
+  var j0 = L.length && L[0].진도 || null;
+  // 2026-11-04 원장님: 주황 카드 큰 제목 '최근 수업 보기' 아래에 [정규][경시][노하우][클리닉] 단추 (그 수업을 듣는 학생만)
+  var qt=[];
+  if(L.length) qt.push(['class','📘','정규']);
+  if(d.경시) qt.push(['contest','🏆','경시']);
+  if(d.노하우) qt.push(['know','🚩','노하우']);
+  if(K) qt.push(['clinic','⭐','클리닉']);
+  var lessonBtn = qt.length ?
+    '<div class="lcard'+(lessonNew?' hot':'')+'">'+
+      '<div class="lct">📚 최근 수업 보기'+(lessonNew?NEW:'')+'</div>'+
+      (L.length?'<div class="lcs">정규 '+esc(md(L[0].날짜))+(j0&&j0.교재?' · '+esc(j0.교재):'')+(j0&&j0.단원?' · '+esc(j0.단원):'')+'</div>':'')+
+      '<div class="ltabs">'+qt.map(function(t){
+        return '<button onclick="show(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'<small>수업 보기 ›</small></button>';
+      }).join('')+'</div></div>' : '';
+  // 퇴원생: 감사 안내 + 지난 기록만 (학습 항해·글쓰기 숨김, 서버에서 공지·퇴원 뒤 수업도 뺌)
+  var bye = d.퇴원 ? '<div class="bye"><b>🙏 그동안 함께해 주셔서 감사합니다</b>'+
+      esc(md(d.퇴원.날짜))+' 퇴원 처리되었어요.<br>'+esc(md(d.퇴원.까지))+'까지 지난 기록을 볼 수 있어요.</div>' : '';
+  var home =
+    bye+alarm+ntImp+(d.수강신청?'<div id="sg-home">'+sgHome(d.수강신청)+'</div>':'')+(d.겨울특강?'<div id="wt-home">'+wtHome(d.겨울특강)+'</div>':'')+(d.연산왕?'<div id="ys-home">'+ysHome(d.연산왕)+'</div>':'')+nt+lessonBtn+   // 공지(중요 먼저)를 맨 위에, 최근 수업 보기는 그 아래 (원장님 요청 2026-10-16)
+   scInit(d.학원일정)+   // 학원 일정 달력 (일정이 하나도 없으면 안 보임)
+   '<section id="s1" class="c voy">'+
+     '<div class="vtop"><div><div class="vm">'+esc(d.월표시)+' 학습 항해</div>'+
+     '<div class="vt">'+esc(d.별)+'을 향해 가고 있어요</div></div>'+
+     '<div class="vs">'+esc(d.상태)+'</div></div>'+
+     '<div class="route"><div class="line"></div><div class="fill" id="fl"></div>'+
+       '<div class="earth"></div><div class="rk" id="rk">🚀</div>'+
+       '<div class="pl"></div><div class="pn">'+esc(d.별)+'</div></div>'+
+     '<div class="vn"><div class="vp"><strong>'+esc(String(d.점수))+'</strong>'+
+       ' <span>/ '+esc(String(d.목표))+' P</span></div>'+
+       '<div class="vpc">'+pct+'%</div></div>'+
+     '<div class="vsub">'+(남은>0? esc(String(남은))+'P를 더 모으면 이번 달 행성에 도착해요.'
+        :'이번 달 목표 행성에 도착했어요!')+'</div>'+
+     '<div class="en"><div><div class="enl">항해 에너지</div>'+
+       '<div style="font-size:11px;opacity:.62;margin-top:2px">받은 수업 대비 성실도</div></div>'+
+       '<div class="env">'+Math.round(d.에너지*100)+'%</div></div>'+
+   '</section>'+
+   // 클리닉 · 노하우 · 경시 수업 안내 — 위아래로 (클리닉 시간은 '클리닉' 공지에서, 없으면 기본 시간)
+   '<div class="duo">'+
+   (km?
+     (true?
+       '<button class="c clinic golink2" onclick="show(\'clinic\')">'+
+         '<div class="clt">🚀 클리닉'+(N.클리닉?NEW:'')+'</div>'+
+         '<div class="cls">'+esc(km.월표시)+' '+esc(km.이름||'별 모으기')+'<br>'+km.얻음+'/'+km.목표+' · ⭐'+km.별+
+           (km.단계.some(function(s){return s.완성&&!s.지급;})?'<br>🎟️ 쿠폰!':'')+'</div>'+
+         '<div class="clh">'+clinicTime+'</div>'+
+         '<div class="clb">보기 ›</div></button>'
+       :
+       '<button class="c golink" onclick="show(\'clinic\')"><span>🚀 '+esc(km.월표시)+' '+esc(km.이름||'별 모으기')+' '+
+         km.얻음+'/'+km.목표+' · ⭐'+km.별+(km.단계.some(function(s){return s.완성&&!s.지급;})?' · 🎟️ 쿠폰!':'')+(N.클리닉?NEW:'')+'</span><b>›</b></button>')
+     :
+     '<div class="c clinic crow"><div class="cmain">'+
+       '<div class="clt">클리닉 수업 안내</div>'+
+       // 짧게 두 줄 (2026-11-02 원장님)
+       '<div class="cls">정원 5명<br>과제 해결 · 연산 · 교과 진도 상의 후 진행</div>'+
+       '<div class="clh">'+clinicTime+'</div></div>'+
+       '<a class="clb side" href="http://pf.kakao.com/_xaNxfpxb/chat" target="_blank" aria-label="클리닉 신청 문의">신청</a>'+
+     '</div>')+
+   // 원장님이 준 글을 설명 문장 바로 아래에 그대로 (2026-10-16). 반은 빈 줄로 나눠 옆으로 나란히 (2026-11-02 원장님)
+   ('<div class="c clinic khw crow"><div class="cmain">'+
+       '<div class="clt">노하우 수업 안내</div>'+
+       '<div class="cls">생각하는 힘을 키우는 노하우 수업<div class="khcols">'+
+         KH_TEXT.split(/\n\s*\n/).map(function(b){return '<div class="khl">'+esc(b)+'</div>';}).join('')+'</div></div></div>'+
+       '<a class="clb side" href="http://pf.kakao.com/_xaNxfpxb/chat" target="_blank" aria-label="노하우 수업 신청">신청</a>'+
+     '</div>')+
+   ('<div class="c clinic ksw crow"><div class="cmain">'+
+       '<div class="clt">경시 수업 안내</div>'+
+       '<div class="cls">깊이 생각하는 힘을 키우는 경시 수업<div class="khl">'+esc(KS_TEXT)+'</div></div></div>'+
+       '<a class="clb side" href="http://pf.kakao.com/_xaNxfpxb/chat" target="_blank" aria-label="경시 수업 신청">신청</a>'+
+     '</div>')+
+   '</div>'+
+   '<div class="contact">'+
+   '<a class="ask" href="http://pf.kakao.com/_xaNxfpxb/chat" target="_blank">'+
+   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.8 3 2.5 6.3 2.5 10.4c0 2.6 1.8 4.9 4.4 6.2-.2.7-.7 2.5-.8 2.9-.1.5.2.5.4.4.2-.1 2.7-1.8 3.7-2.5.6.1 1.2.1 1.8.1 5.2 0 9.5-3.3 9.5-7.4S17.2 3 12 3z"/></svg>'+
+   '<span>문의하기</span></a>'+
+   '<a class="call" href="tel:0415228279">'+
+   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .7-.2 1l-2.3 2.2z"/></svg>'+
+   '<span>전화</span></a>'+
+   '</div>'+
+   '<div class="foot">출석 10P · 과제와 수업 태도 각 10P<br>'+
+   '평가 80점 이상 30P · 90점 이상 50P</div>'+
+   '<div class="brand">'+
+     '<img src="https://drive.google.com/thumbnail?id=1olKAPUky5SLtFM4uBvsJswt9YpoxLY4X&amp;sz=w400" alt="소마">'+
+   '</div>';
+
+  var lessonView =
+   '<section id="s2" class="c">'+
+     '<h2 class="ct">정규 수업'+(lessonNew?NEW:'')+'</h2>'+
+     (L.length?
+       '<div class="cs">최근 한 달 수업 '+L.length+'회 · 날짜를 누르면 그날 내용을 볼 수 있어요.</div>'+
+       chips+'<div id="lesson"></div>'+
+       '<div class="note">'+esc(d.진도말)+'</div>'
+       :'<div class="empty">수업 기록이 쌓이면 여기에 표시됩니다.</div>')+
+   '</section>';
+
+  var recView =
+   '<section id="s4" class="c"><h2 class="ct">최근 권별평가'+(N.평가?NEW:'')+'</h2>'+
+     (d.평가?
+       '<div class="cs">'+esc(d.평가.날짜)+' · '+esc(d.평가.교재)+
+       (d.평가.회차?' · '+esc(d.평가.회차):'')+'</div>'+
+       '<div class="sc"><strong>'+esc(String(d.평가.점수))+'</strong><span>점</span></div>'+
+       '<div class="note">'+esc(d.평가.말)+'</div>'+
+       (d.평가.보너스>0?'<div class="boost">🚀 평가 부스터 +'+esc(String(d.평가.보너스))+' P</div>':'')
+       :'<div class="empty">아직 등록된 평가가 없습니다.</div>')+
+   '</section>'+
+   '<section class="c"><h2 class="ct">학습 습관</h2>'+
+     '<div class="cs">그동안의 수업을 4점 기준 평균으로 보여드립니다.</div>'+
+     avg('과제 이행',d.습관.이행)+avg('과제 완성도',d.습관.완성도)+avg('수업 참여',d.습관.태도)+
+   '</section>'+
+   '<section class="c"><h2 class="ct">출결</h2>'+
+     '<div class="cs">'+esc(d.월표시)+' 기준입니다.</div>'+
+     '<div class="big">'+Math.round(d.출결.비율*100)+'%</div>'+
+     '<div class="sub">총 '+d.출결.총+'회 중 '+d.출결.출석+'회 출석'+
+     (d.출결.결석>0?' · 결석 '+d.출결.결석+'회':'')+'</div></section>'+
+   '<section class="c" id="logbox">'+logView(d.이번달)+'</section>'+
+   '<section id="s5" class="c"><h2 class="ct">최근 항해 기록</h2>'+
+     '<div class="cs">달마다 모은 에너지입니다.</div>'+
+     (hist||'<div class="empty">기록이 없습니다.</div>')+'</section>';
+
+  var tabs = [['home','🚀','홈',false],['class','📘','정규',lessonNew],['rec','✓','평가·기록',N.평가]];
+  if(K) tabs.push(['clinic','⭐','클리닉',N.클리닉]);
+  if(d.노하우) tabs.push(['know','🚩','노하우',false]);   // 노하우 반 학생만
+  if(d.경시) tabs.push(['contest','🏆','경시',false]);   // 경시 반 학생만
+  if(d.연산왕) tabs.push(['ys','🧮','연산왕',ysDot(d.연산왕)]);   // 행사 기간에만 · 오늘 인증 전이면 빨간 점 (표지 인증 기간엔 표지 전이면)
+  if(d.수강신청) tabs.push(['sg','📝','2027 수강신청',sgDot(d.수강신청)]);   // 2027 수강신청 기간에만 · 신청 전이면 빨간 점
+  if(d.겨울특강) tabs.push(['wt','❄️','겨울특강',wtDot(d.겨울특강)]);   // 2027 겨울특강 사전 신청 (parent/Winter.js) · 아무것도 신청 안 했으면 빨간 점
+
+  document.getElementById('app').classList.toggle('left', !!d.퇴원);   // 퇴원생은 학습 항해·글쓰기·클리닉 안내 숨김
+  document.getElementById('app').innerHTML =
+       '<div class="top" id="top">'+
+     '<div class="eyebrow">SOMA LEARNING JOURNEY</div>'+
+   bellBtn()+
+   '<h1 class="nm" id="nm">'+esc(d.이름)+crownTag(d.왕관)+'</h1>'+
+   '<div class="meta">'+esc(d.학년)+' · '+esc(d.반)+' · '+esc(d.담임)+' 선생님'+
+   (d.시간?' · '+esc(d.시간):'')+'</div>'+
+   // 경시 반도 듣는 학생은 그 아래 한 줄 더 (2026-11-04 원장님)
+   (d.경시&&d.경시.반?'<div class="meta">🏆 경시 · '+esc(d.경시.반.이름)+' · '+esc(d.경시.반.담당==='원장'?'원장님':d.경시.반.담당+' 선생님')+
+     (d.경시.반.시간?' · '+esc(d.경시.반.시간):'')+'</div>':'')+'</div>'+
+   '<div class="body">'+
+     (WRAPPED||!TOKEN?'':'<a class="mv" href="'+esc(NEWURL)+'" target="_top">'+
+       '<b>📲 알림 받는 새 주소로 열기</b><span>새 배움일지가 올라오면 휴대폰 알림으로 알려 드려요</span></a>')+
+     '<div class="view" id="v-home">'+home+'</div>'+
+     '<div class="view" id="v-class" hidden>'+lessonView+'</div>'+
+     '<div class="view" id="v-rec" hidden>'+recView+'</div>'+
+     (K?'<div class="view" id="v-clinic" hidden>'+clinicView(K)+'</div>':'')+
+     (d.노하우?'<div class="view" id="v-know" hidden>'+knowView(d.노하우)+'</div>':'')+
+     (d.경시?'<div class="view" id="v-contest" hidden>'+contestView(d.경시)+'</div>':'')+
+     (d.연산왕?'<div class="view" id="v-ys" hidden>'+ysView(d.연산왕)+'</div>':'')+
+     (d.수강신청?'<div class="view" id="v-sg" hidden>'+sgView(d.수강신청)+'</div>':'')+
+     (d.겨울특강?'<div class="view" id="v-wt" hidden>'+wtView(d.겨울특강)+'</div>':'')+
+   '</div>'+
+   '<div class="nav" style="grid-template-columns:repeat('+tabs.length+',1fr)">'+
+     tabs.map(function(t){
+       return '<button id="nb-'+t[0]+'" onclick="show(\''+t[0]+'\')"'+(t[0]==='home'?' class="on"':t[0]==='class'&&t[3]?' class="hot"':'')+'>'+
+         '<b>'+t[1]+'</b>'+esc(t[2])+'<i class="dot" id="nd-'+t[0]+'"'+(t[3]?'':' hidden')+'></i></button>';
+     }).join('')+
+   '</div>';
+
+  if(L.length)pick(0);
+  setTimeout(function(){
+    document.getElementById('fl').style.transform='scaleX('+(pct/100)+')';
+    document.getElementById('rk').style.left=(6+pct*0.84)+'%';
+  },220);
+}
+
+// ─── 배움일지: 최근 12달 중 기록이 있는 달을 ‹ › 로 골라 봄
+function logView(ym){
+  var J=D.일지||{}, ms=Object.keys(J).sort(), i=ms.indexOf(ym), g=J[ym]||{목록:[],점수:0};
+  var y=+ym.slice(0,4), m=+ym.slice(5), cur=ym===D.이번달;
+  var lbl=(y!==+D.이번달.slice(0,4)?y+'년 ':'')+m+'월';
+  var 출석=g.목록.filter(function(x){return x.출석==='출석';}).length, 결석=g.목록.filter(function(x){return x.출석==='결석';}).length;
+  var nav=function(k,t){ var to=ms[i+k]; return '<button class="lgb"'+(to?' onclick="logGo(\''+to+'\')"':' disabled')+' aria-label="'+t+'">'+(k<0?'‹':'›')+'</button>'; };
+  return '<div class="lgh">'+nav(-1,'이전 달')+'<h2 class="ct">'+(cur?'이번 달':lbl)+' 배움일지</h2>'+nav(1,'다음 달')+'</div>'+
+    (g.목록.length?
+      '<div class="cs" style="text-align:center">'+lbl+' · 출석 '+출석+'회'+(결석?' · 결석 '+결석+'회':'')+' · 에너지 '+g.점수+'P</div>'+
+      g.목록.map(function(x){
+        return '<div class="rowl"><div>'+esc(x.날짜)+'</div>'+
+          '<div class="bdg">'+esc(x.출석)+'</div>'+
+          '<div class="pt">'+(x.출석==='결석'?'—':'+'+x.점수+'P')+'</div></div>';
+      }).join('')
+      :'<div class="empty">'+(cur?'이번 달 기록이 아직 없습니다.':lbl+' 기록이 없습니다.')+'</div>');
+}
+function logGo(ym){ var b=document.getElementById('logbox'); if(b)b.innerHTML=logView(ym); }
+
+// ─── 연산왕: 인증 달력 + 사진 올리기 (서버 parent/Yeonsan.js, 행사 기간에만 탭이 생김)
+function ysView(Y){
+  function dt(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+  function ymd(t){ return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2); }
+  var a=dt(Y.시작), b=dt(Y.종료), s=new Date(a); s.setDate(s.getDate()-((s.getDay()+6)%7));   // 그 주 월요일부터
+  var weeks='', t=new Date(s), wk=0;
+  while(t<=b){
+    var cells='', n=0, inWeek=false;
+    for(var k=0;k<7;k++){
+      var d=ymd(t), inside=t>=a&&t<=b, st=Y.날짜[d], cls='ysd';
+      if(!inside)cls+=' out'; else { inWeek=true; if(st)cls+=st==='안됨'?' no':' ok'; if(d===Y.오늘)cls+=' today'; if(d>Y.오늘)cls+=' fut'; }
+      if(st&&st!=='안됨')n++;
+      cells+='<button class="'+cls+'"'+(inside&&st?' onclick="ysShow(\''+d+'\')"':' disabled')+'><span>'+t.getDate()+'</span><b>'+(inside&&st==='안됨'?'<span class="ysx">다시</span>':'')+'</b>'+(inside&&st&&st!=='안됨'?ysStamp(d):'')+'</button>';
+      t.setDate(t.getDate()+1);
+    }
+    if(inWeek){ wk++; weeks+='<div class="ysw">'+cells+'<div class="yswk">'+(n>=Y.주목표?'🏅':n+'/'+Y.주목표)+'</div></div>'; }
+  }
+  var done=Y.날짜[Y.오늘]&&Y.날짜[Y.오늘]!=='안됨', pct=Math.min(100,Math.round(Y.인정/Y.목표*100));
+  var step=!Y.표지||Y.표지==='안됨'
+    ? '<div class="ysstep"><b>① 참가하기</b><div>연산왕 스티커를 붙인 책 <b>표지</b>를 찍어 올려 주세요. 스티커가 붙은 책만 인정돼요.'+(Y.표지==='안됨'?'<br><span style="color:#b42318">선생님이 표지를 다시 올려 달라고 했어요.</span>':'')+'</div>'+
+      '<button class="ysbtn" onclick="ysPick(\'표지\')">📷 표지 사진 올리기</button></div>'
+    : (Y.미리
+      // 행사 전 표지 인증 기간 (2026-11-16 원장님): 표지만 받고, 매일 인증은 시작일부터
+      ? '<div class="ysstep"><b>✅ 참가 완료</b><div>매일 인증은 <b>'+md(Y.시작)+'</b>부터 시작해요. 그날부터 푼 쪽 사진을 하루 한 번 올려 주세요.</div></div>'
+      : '<button class="ysbtn'+(done?' done':'')+'" onclick="ysPick(\'인증\')">'+(done?'✅ 오늘 인증 완료 · 사진 바꾸기':'📷 오늘 푼 쪽 사진으로 인증하기')+'</button>')+
+      '<div class="yscover">표지 '+(Y.표지==='인정'?'선생님 확인 ✅':'선생님 확인 중')+' · <button type="button" class="yslink" onclick="ysShow(\'표지\')">표지 보기</button></div>';
+  var pre=Y.미리?'<div class="ysstep" style="border-color:#f59f00"><b>📢 교재 표지 인증 먼저!</b><div>'+(Y.표지마감?'<b>'+md(Y.표지마감)+'</b>까지 ':'')+'연산왕 스티커를 붙인 교재 표지를 올려 주세요. 매일 인증은 <b>'+md(Y.시작)+'</b>부터예요.</div></div>':'';
+  return '<section class="c ys"><h2 class="ct">🧮 '+esc(Y.회차)+'</h2>'+
+      '<div class="cs">'+md(Y.시작)+' ~ '+md(Y.종료)+' · 주 '+Y.주목표+'회 · 모두 '+Y.목표+'회</div>'+pre+
+      '<div class="ysbar"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="ysn"><b>'+Y.인정+'</b> / '+Y.목표+'회 인증</div>'+
+      (Y.인정>=Y.목표?'<div class="ysking">'+ysKingCrown(Y)+'<div><b>연산왕 달성! '+GEM[crownSeason({회차:Y.회차,시작:Y.시작})].n+' 보석을 얻었어요 👏</b><br>왕관에 보석이 박혔어요. 이름 옆 왕관에서 볼 수 있어요.</div></div>':'')+
+      step+'<div id="ysmsg"></div></section>'+
+    '<section class="c"><h2 class="ct">인증 달력</h2>'+
+      '<div class="cs">하루에 한 번, 그날 밤 12시까지 올린 사진이 그날 인증이에요(토·일도 돼요). 날짜를 누르면 올린 사진을 볼 수 있어요.</div>'+
+      '<div class="ysh"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span><span></span></div>'+weeks+'</section>'+
+    (D.왕관&&D.왕관.개수?'<section class="c"><h2 class="ct">👑 내 연산왕 왕관</h2><div class="cs">연산왕을 달성할 때마다 그 계절 보석이 하나씩 박혀요.</div>'+crownShelfHtml(D.왕관)+'</section>':'');
+}
+// 홈 연산왕 카드 (2026-11-05 원장님): 행사 기간에만 중요 공지 바로 아래. 누르면 [🧮 연산왕] 탭
+function ysHome(Y){
+  function dt(x){ var p=x.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+  function ymd(z){ return z.getFullYear()+'-'+('0'+(z.getMonth()+1)).slice(-2)+'-'+('0'+z.getDate()).slice(-2); }
+  var t=dt(Y.오늘), left=Math.round((dt(Y.종료)-t)/864e5);
+  var mon=new Date(t); mon.setDate(t.getDate()-((t.getDay()+6)%7));   // 이번 주 월요일
+  var wk=0; for(var k=0;k<7;k++){ var z=new Date(mon); z.setDate(mon.getDate()+k); var st=Y.날짜[ymd(z)]; if(st&&st!=='안됨')wk++; }
+  var joined=Y.표지&&Y.표지!=='안됨', done=Y.날짜[Y.오늘]&&Y.날짜[Y.오늘]!=='안됨';
+  var pct=Math.min(100,Math.round(Y.인정/Y.목표*100));
+  var body = !joined
+    ? '<div class="yhs">'+md(Y.시작)+' ~ '+md(Y.종료)+' · 모두 '+Y.목표+'회</div>'+
+      '<div class="yhs">'+(Y.표지==='안됨'?'선생님이 표지를 다시 올려 달라고 했어요':Y.미리?(Y.표지마감?md(Y.표지마감)+'까지 ':'')+'교재 표지 인증 먼저! 스티커 붙인 표지를 올려 주세요':'스티커 붙인 책 표지를 올리면 참가돼요')+'</div>'+
+      '<div class="yhb">📷 표지 올리고 참가하기 ›</div>'
+    : Y.미리
+    ? '<div class="yhs">✅ 표지 인증 완료 · 매일 인증은 '+md(Y.시작)+'부터</div><div class="yhb ok">표지 보기 · 기다리는 중 ›</div>'
+    : '<div class="ysbar"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="yhs"><b>'+Y.인정+'</b> / '+Y.목표+'회 인증 · 이번 주 '+wk+'/'+Y.주목표+(Y.인정>=Y.목표?' · 👑 달성!':'')+'</div>'+
+      (done?'<div class="yhb ok">✅ 오늘 인증 완료 · 달력 보기 ›</div>':'<div class="yhb">📷 오늘 인증하기 ›</div>');
+  return '<div class="yhome" onclick="show(\'ys\')">'+
+    '<div class="yht"><span>🧮 '+esc(Y.회차)+'</span><em>'+(Y.미리?'표지 인증 중':!joined?'진행 중':left>0?'D-'+left:'오늘 마감')+'</em></div>'+body+'</div>';
+}
+// ─── 2027 겨울특강 사전 신청 (서버 parent/Winter.js, 2026-11-18 원장님)
+// 모두 오전 10:00 ~ 12:00. 노하우 시즌 1 화·목 / 시즌 2 월·수·금, 도형 시즌 1 월·수·금 / 시즌 2 화·목 → 같은 시즌에 둘 다 들을 수 있음.
+// 학년에 맞는 과정 옆에 빨간 '추천'. [💬 상담 요청] → 담당 선생님 상담 요청(원장·교수부장도 봄). 정원·수강료는 반 확정 뒤 학원이 안내.
+var WT_BUSY=false;
+function wtDot(W){ return W.상태==='open'&&!(W.내신청||[]).length; }
+function wtMine(W,se,g){ return (W.내신청||[]).filter(function(x){return x.시즌===se&&x.과목===g;})[0]||null; }
+function wtAsk(W){
+  var q=W.상태==='hidden'?'':W.상담;
+  return '<div class="wtask"><span>과정이 고민되시면 담임 선생님과 상의해 보세요!'+
+    (q?'<small>✅ 상담 요청함 ('+esc(String(q.일시).slice(5).replace('-','/'))+') · 선생님이 연락드릴게요</small>':'<small>누르시면 담임 선생님께 상담 요청이 가요</small>')+'</span>'+
+    '<button onclick="wtCounsel()"'+(q?' disabled':'')+'>'+(q?'요청함':'💬 상담 요청')+'</button></div>';
+}
+// 특강비·교재비·입금 계좌 (2026-11-18 원장님: 따로 안내하지 말고 탭에 공지). 과정 하나(6회)마다 특강비 + 교재비
+function wtWon(n){ return Number(n||0).toLocaleString('ko-KR'); }
+function wtFee(W){
+  var F=W.특강비; if(!F)return '';
+  var n=(W.내신청||[]).length, one=F.특강+F.교재;
+  return '<div class="wtfee"><b>💰 특강비 (과정 하나 · 6회)</b>'+
+    '<div class="wtfr"><span>특강비 <small>재원생</small></span><em>'+wtWon(F.특강)+'원</em></div>'+
+    '<div class="wtfr"><span>교재비</span><em>'+wtWon(F.교재)+'원</em></div>'+
+    (n?'<div class="wtfr tot"><span>신청한 과정 '+n+'개</span><em>'+wtWon(one*n)+'원</em></div>':'')+
+    '<div class="wtbank"><small>입금 계좌</small><b>'+esc(F.계좌)+'</b><span>예금주 '+esc(F.예금주)+'</span></div></div>';
+}
+// 안내문 그림 단추 (2026-11-18 원장님) — [노하우]를 누르면 기본·실전·챌린지 안내, [도형]을 누르면 도형특강 안내. 처음 누를 때 서버에서 받아 기억
+var WT_IMG={}, WT_SHOW='';
+function wtGuide(){
+  var b=function(g,t){ return '<button class="wtgb'+(WT_SHOW===g?' on':'')+'" onclick="wtGuideGo(\''+g+'\')">'+t+'</button>'; };
+  var body=!WT_SHOW?'':WT_IMG[WT_SHOW]?WT_IMG[WT_SHOW].map(function(u){ return '<img src="'+u+'" alt="'+WT_SHOW+' 특강 안내">'; }).join(''):'<div class="cs" style="padding:12px 0;text-align:center">안내를 불러오는 중…</div>';
+  return '<div class="wtg"><b>📖 특강 안내 보기</b><div class="wtgr">'+b('노하우','🚩 노하우 특강')+b('도형','📐 도형 특강')+'</div><div id="wt_guide">'+body+'</div></div>';
+}
+function wtGuideGo(g){
+  WT_SHOW=WT_SHOW===g?'':g;
+  wtDraw(D.겨울특강);
+  if(!WT_SHOW||WT_IMG[g])return;
+  google.script.run.withSuccessHandler(function(list){ WT_IMG[g]=list; if(WT_SHOW===g)wtDraw(D.겨울특강); })
+    .withFailureHandler(function(e){ WT_SHOW=''; wtDraw(D.겨울특강); alert(e.message||e); }).winterImages(TOKEN,g);
+}
+function wtView(W){
+  var open=W.상태==='open';
+  var h='<section class="c"><div class="wthead"><small>[신불당소마]</small>2027 겨울방학 특강<span>노하우 · 도형 · 오전 '+esc(W.시간)+' · 2시간 × 6회</span></div>'+
+    '<div class="wtnote">📋 <b>신청자를 먼저 받아 반을 엽니다.</b><br>'+
+    (open?'사전 신청은 <b>'+esc(W.마감)+'</b>까지예요.':W.상태==='closed'?'사전 신청이 끝났어요. 신청하지 않으셨다면 학원으로 문의해 주세요.':'곧 신청을 받습니다.')+'</div>'+
+    wtFee(W)+wtGuide()+
+    '<div class="cs" style="margin-top:8px">노하우와 도형은 요일이 달라서 <b>같은 시즌에 둘 다</b> 들을 수 있어요. 우리 아이 학년에 맞는 과정에 <b style="color:#e03131">추천</b>이 붙어 있어요.</div>'+
+    wtAsk(W)+'</section>';
+  h+=W.시즌.map(function(S){
+    var x='<section class="c"><div class="wtse"><b>❄️ '+esc(S.이름)+'</b><em>'+esc(S.때)+' · 오전 '+esc(W.시간)+'</em></div>';
+    x+=S.과목.map(function(g){
+      var mine=wtMine(W,S.이름,g.과목), key=S.id+'_'+g.과목;
+      var cur=mine?mine.과정:((g.과정.filter(function(c){return c.추천;})[0]||g.과정[0]).이름);
+      var rows=g.과정.map(function(c){
+        return '<label class="wtc'+(c.이름===cur?' on':'')+'"><input type="radio" name="wt_'+key+'" value="'+esc(c.이름)+'"'+(c.이름===cur?' checked':'')+(open?'':' disabled')+
+          ' onchange="wtPick(this)"><div><b>'+esc(c.이름)+'</b>'+(c.추천?'<span class="rec">추천</span>':'')+'<p>'+esc(c.내용)+'</p></div></label>';
+      }).join('');
+      var done=mine?'<div class="wtdone"><span>✅ 신청함 · '+esc(mine.과정)+'<small>'+esc(mine.일시)+'</small></span>'+
+        (open?'<button class="sgbtn cx" onclick="wtCancel(\''+S.id+'\',\''+g.과목+'\')">취소</button>':'')+'</div>':'';
+      var btn=open?'<div class="wtrow"><button class="sgbtn" onclick="wtApply(\''+S.id+'\',\''+g.과목+'\',this)">'+(mine?'과정 바꾸기':'신청')+'</button></div>':'';
+      return '<div class="wtsub'+(mine?' mine':'')+'"><h3>'+(g.과목==='노하우'?'🚩 노하우 특강':'📐 도형 특강')+'</h3>'+
+        '<div class="wsch">'+esc(g.요일)+' '+esc(W.시간)+' · '+esc(g.방식)+'<small>'+esc(g.기간)+(g.쉼?' · '+esc(g.쉼)+' 쉼':'')+'</small></div>'+
+        '<div class="wtday">'+g.날짜.map(function(d){return '<span>'+esc(d)+'</span>';}).join('')+'</div>'+
+        (g.과목==='노하우'&&W.상설?'<div class="wtwarn">⚠️ 지금 <b>상설 노하우반</b>을 듣고 있어요. 상설반에서 배우는 책·앞으로 배울 책과 겹칠 수 있으니 <b>담임 선생님과 상의 후</b> 신청해 주세요.</div>':'')+
+        done+rows+btn+'</div>';
+    }).join('');
+    return x+'</section>';
+  }).join('');
+  if(W.상태!=='hidden') h+='<section class="c">'+wtAsk(W).replace('class="wtask"','class="wtask" style="margin-top:0"')+'</section>';
+  return h;
+}
+function wtPick(el){
+  [].forEach.call(document.getElementsByName(el.name),function(r){ r.closest('.wtc').classList.toggle('on',r.checked); });
+}
+function wtHome(W){
+  var n=(W.내신청||[]).length;
+  if(n) return '<button class="wthome ok" onclick="show(\'wt\')"><b>❄️ 2027 겨울특강 사전 신청 완료</b><span>'+W.내신청.map(function(x){return esc(x.시즌)+' '+esc(x.과목)+' '+esc(x.과정);}).join(' · ')+' ›</span></button>';
+  if(W.상태==='open') return '<button class="wthome" onclick="show(\'wt\')"><b>❄️ 2027 겨울특강 사전 신청</b><span>노하우 · 도형 · 오전 10시 · '+esc(W.마감)+'까지 · 신청하러 가기 ›</span></button>';
+  return '<button class="wthome end" onclick="show(\'wt\')"><b>❄️ 2027 겨울특강</b><span>사전 신청이 끝났어요 · 보기 ›</span></button>';
+}
+function wtDraw(W){
+  D.겨울특강=W;
+  var v=document.getElementById('v-wt'); if(v)v.innerHTML=wtView(W);
+  var hm=document.getElementById('wt-home'); if(hm)hm.innerHTML=wtHome(W);
+  var nd=document.getElementById('nd-wt'); if(nd)nd.hidden=!wtDot(W);
+}
+function wtRun(call,b,done){
+  if(WT_BUSY)return; WT_BUSY=true;
+  [].forEach.call(document.querySelectorAll('#v-wt button'),function(x){x.disabled=true;});
+  if(b)b.textContent='…';
+  call(google.script.run.withSuccessHandler(function(W){WT_BUSY=false;wtDraw(W);if(done)done(W);})
+    .withFailureHandler(function(e){WT_BUSY=false;alert(e.message||e);wtDraw(D.겨울특강);}));
+}
+function wtApply(se,g,b){
+  var W=D.겨울특강, S=W.시즌.filter(function(x){return x.id===se;})[0], gg=S.과목.filter(function(x){return x.과목===g;})[0];
+  var r=document.querySelector('input[name="wt_'+se+'_'+g+'"]:checked'); if(!r)return;
+  var v=r.value, mine=wtMine(W,S.이름,g);
+  if(mine&&mine.과정===v){ alert('이미 신청한 과정이에요.'); return; }
+  var msg=S.이름+' '+g+' 특강 '+v+'\n('+gg.요일+' 오전 10시 · '+gg.기간+')\n신청할까요?'+
+    (mine?'\n\n먼저 신청한 '+mine.과정+'은(는) 취소돼요.':'')+
+    '\n\n특강비 '+wtWon(W.특강비.특강)+'원 (재원생) · 교재비 '+wtWon(W.특강비.교재)+'원\n입금: '+W.특강비.계좌+' (예금주 '+W.특강비.예금주+')';
+  if(!confirm(msg))return;
+  wtRun(function(r){ r.winterApply(TOKEN,se,g,v); },b);
+}
+function wtCancel(se,g){
+  if(!confirm('이 신청을 취소할까요?'))return;
+  wtRun(function(r){ r.winterCancel(TOKEN,se,g); });
+}
+function wtCounsel(){
+  var m=prompt('담임 선생님께 상담 요청을 보낼게요.\n궁금한 점이 있으면 짧게 적어 주세요. (안 적어도 돼요)','');
+  if(m===null)return;
+  wtRun(function(r){ r.winterCounsel(TOKEN,m); },null,function(){ alert('상담 요청을 보냈어요. 담임 선생님이 연락드릴게요.'); });
+}
+// ─── 2027 수강신청 (서버 parent/Sugang.js, 2026-11-13 원장님)
+// 지금 반과 반이름이 같은 다음 학년 반만 보임. 단추 한 번에 신청, [취소]하면 다시 고름. 괄호 = (신청 인원/정원), 다 차면 마감.
+var SG_BUSY=false;
+function sgDay(s){ return s.length===1?s+'요일':s; }
+function sgDot(S){ return S.상태==='open'&&!S.내반; }
+// 2027 시간표 안내 (탭 위) — 서버 2027수강반 시트의 반 + 특별반. 선생님 앱 [2027 수강신청] 탭도 같은 그림(teacher/Staff.html sgTable과 같게)
+var SG_SP=[['월','5:00','경시반'],['월','5:00','클리닉'],['화','3:10','클리닉'],['목','5:00','노하우 B반'],['금','5:00','노하우 A반']];
+// SG_L = 반이름 보이는 차례. 레벨 순서가 드러나지 않게 일부러 섞음(2026-11-20 원장님) — 레벨 차례로 되돌리지 말 것
+var SG_G=['6세','7세','초1','초2','초3','초4','초5','초6'], SG_L=['베가','알타','미라','카펠','시리','주피','프리소마'], SG_D=['월','화','수','목','금'];
+function sgGc(g){ return {'6세':'g6','7세':'g7','초1':'e1','초2':'e2','초3':'e3'}[g]||'e3'; }
+// 반 옆 (신청 인원/정원) — 2026-11-16 원장님. 서버가 안내 5·6번째 칸으로 보냄, 다 차면 빨강
+function sgSeat(c){ return c[5]?'<em class="sgn'+(c[4]>=c[5]?' full':'')+'">('+c[4]+'/'+c[5]+')</em>':''; }
+function sgTable(list){
+  list=(list||[]).slice().sort(function(a,b){ return SG_G.indexOf(a[0])-SG_G.indexOf(b[0])||SG_L.indexOf(a[1])-SG_L.indexOf(b[1]); });
+  var times=['3:10','5:00'], cell={};
+  list.forEach(function(c){ c[2].split('·').forEach(function(d){ (cell[d+c[3]]=cell[d+c[3]]||[]).push('<span class="sgc '+sgGc(c[0])+'">'+esc(c[0])+(c[1].length>2?'<i>'+esc(c[1])+'</i>':' '+esc(c[1]))+sgSeat(c)+'</span>'); }); });
+  SG_SP.forEach(function(x){ (cell[x[0]+x[1]]=cell[x[0]+x[1]]||[]).push('<span class="sgc sp">'+esc(x[2])+'</span>'); });
+  var grid='<table class="sgt"><tr><th class="tm">시간</th>'+SG_D.map(function(d){return '<th>'+d+'</th>';}).join('')+'</tr>'+
+    times.map(function(t,i){ return '<tr><td class="tm"><small>'+(i+1)+'부</small>'+t+'</td>'+SG_D.map(function(d){ return '<td>'+(cell[d+t]||[]).join('')+'</td>'; }).join('')+'</tr>'; }).join('')+'</table>';
+  // 토요일 반은 표 아래 따로 (2026-11-13 원장님: 초3 미라·베가 토 10:00~1:00)
+  var sat={}; list.forEach(function(c){ if(c[2].split('·').indexOf('토')>=0)(sat[c[3]]=sat[c[3]]||[]).push('<span class="sgc '+sgGc(c[0])+'">'+esc(c[0])+' '+esc(c[1])+sgSeat(c)+'</span>'); });
+  grid+=Object.keys(sat).map(function(t){ return '<div class="sgsat"><b>토요일<small>'+esc(t.replace('~',' ~ '))+'</small></b><div>'+sat[t].join('')+'</div></div>'; }).join('');
+  // 학년별로 찾기: 같은 시간의 요일을 묶음 (예: 수·목 5:00 · 금 3:10)
+  var byG={};
+  list.forEach(function(c){ var g=byG[c[0]]=byG[c[0]]||{}, l=g[c[1]]=g[c[1]]||{}; (l[c[3]]=l[c[3]]||[]).push.apply(l[c[3]],c[2].split('·')); });
+  var find=SG_G.filter(function(g){return byG[g];}).map(function(g){
+    return '<div class="sgg"><b class="sgc '+sgGc(g)+'">'+g+'</b><div>'+SG_L.filter(function(l){return byG[g][l];}).map(function(l){
+      var t=byG[g][l]; return '<p><b>'+esc(l)+'</b> '+Object.keys(t).sort().map(function(k){ return t[k].sort(function(x,y){return SG_D.indexOf(x)-SG_D.indexOf(y);}).join('·')+' '+k.replace('~',' ~ '); }).join(' · ')+'</p>';
+    }).join('')+'</div></div>';
+  }).join('')+'<div class="sgg"><b class="sgc sp">특별반</b><div><p><b>경시반</b> 월 5:00</p><p><b>클리닉</b> 월 5:00 · 화 3:10</p><p><b>노하우</b> A반 금 5:00 · B반 목 5:00</p></div></div>';
+  return '<section class="c"><div class="sghead"><small>[신불당소마]</small>2027 수업 시간표 안내<span>월요일 ~ '+(Object.keys(sat).length?'토요일':'금요일')+'</span></div>'+
+    '<div class="sgnote"><b>📢 2027년에 바뀌는 점</b>'+
+      '<p><em>1부 시작 시간</em> 3:00 → <strong>3:10</strong>으로 바뀝니다.<br><span class="sgslot">3:10 ~ 4:00</span><span class="sgslot">4:05 ~ 4:55</span></p>'+
+      '<p><em>폐강 안내</em> 수강 인원이 <strong>2명 이하</strong>인 반은 폐강될 수 있습니다.</p></div>'+
+    '<h2 class="ct" style="margin-top:14px">📅 요일별 시간표</h2><div class="sgwrap">'+grid+'</div>'+
+    '<h2 class="ct" style="margin-top:16px">🔎 학년별로 찾기</h2>'+find+'</section>';
+}
+function sgWhen(s){ var p=s.split(/\D/); var d=new Date(+p[0],+p[1]-1,+p[2]); var h=+p[3];
+  return (+p[1])+'월 '+(+p[2])+'일('+'일월화수목금토'[d.getDay()]+') '+(h<12?'오전 '+(h||12):'오후 '+(h>12?h-12:h))+'시'; }
+function sgView(S){
+  var open=S.상태==='open', mine=S.내반;
+  var top=sgTable(S.안내);
+  // 신청 전: 안내표 + '11월 16일부터 시작' 안내만 (원장님 2026-11-13)
+  if(S.상태==='before') return '<div class="sgsoon">📝 2027 수강신청은<br><b>'+esc(sgWhen(S.열림))+'</b>부터<br>시작합니다.<small>11월 30일(월) 자정까지 · 우리 아이는 2027 <b>'+esc(S.대상)+'</b> 반 중에서 신청해요.</small></div>'+top;
+  var h='<section class="c" id="sgapply"><h2 class="ct">📝 2027 수강신청</h2>'+
+    '<div class="cs">신청 기간 · '+esc(sgWhen(S.열림))+' ~ 11월 30일(월) 자정</div>'+
+    '<div class="sgnow">지금 반 <b>'+esc(S.지금||'-')+'</b><br>2027년에는 <b>'+esc(S.대상)+'</b> 반 중에서 골라 주세요.</div>';
+  (S.배정||[]).forEach(function(x){ h+='<div class="sgdone">📌 학원 배정 · '+esc(x.이름)+'<small>학원에서 넣어 두었어요. 이 반은 따로 신청하지 않으셔도 돼요.</small></div>'; });
+  if(mine) h+='<div class="sgdone">✅ 신청 완료 · '+esc(mine.이름)+'<small>'+esc(mine.일시)+' 신청'+(open?' · 다른 반으로 바꾸려면 [취소] 후 다시 신청해 주세요.':'')+'</small></div>';
+  if(!open) h+='<div class="sgend">수강신청 기간이 끝났어요.'+(mine?'':' 아직 신청하지 않으셨다면 학원으로 문의해 주세요.')+'</div>';
+  if(!S.반.length) h+='<div class="sgend">2027 '+esc(S.대상)+' 반은 학원에서 따로 안내해 드려요. 학원으로 문의해 주세요.</div>';
+  h+=S.반.map(function(c){
+    var me=mine&&mine.id===c.id, full=c.신청수>=c.정원, btn;
+    if(me) btn=open?'<button class="sgbtn cx" onclick="sgCancel()">취소</button>':'<button class="sgbtn" disabled>신청함</button>';
+    else if(full) btn='<button class="sgbtn" disabled>마감</button>';
+    else btn='<button class="sgbtn" onclick="sgApply(\''+esc(c.id)+'\',this)"'+(!open||mine?' disabled':'')+'>신청</button>';
+    return '<div class="sgr'+(me?' mine':full?' full':'')+'"><div class="sgm"><b>'+(me?'✅ ':'')+esc(sgDay(c.요일))+' '+esc(c.시간.replace('~',' ~ '))+'</b>'+
+      '<span>'+esc(S.대상)+' <em>('+c.신청수+'/'+c.정원+')</em>'+(full&&!me?' · 마감':'')+'</span></div>'+btn+'</div>';
+  }).join('');
+  if(S.반.length) h+='<div class="sghint">괄호 안은 (신청 인원/정원)이에요. 정원이 차면 마감돼요.</div>';
+  h+='</section>';
+  h+='<section class="c" id="sgask">'+sgAskHtml(S)+'</section>';   // 맨 아래 문의 (원장님 2026-11-16)
+  // 안내표 위, 신청 단추 아래 (원장님 2026-11-13). 신청 기간엔 맨 위에 바로가기
+  return (open&&!mine?'<button class="sghome" onclick="go(\'sgapply\')"><b>👇 2027 수강신청 하러 가기</b><span>안내표 아래에 신청 단추가 있어요</span></button>':'')+top+h;
+}
+// 수강신청 문의 — 학부모답글로 가서 선생님 앱·원장 앱에서 답장 (서버 sugangAsk)
+function sgAskHtml(S){
+  function t(x){ x=String(x||''); return x? Number(x.slice(5,7))+'/'+Number(x.slice(8,10))+' '+x.slice(11,16) : ''; }
+  function br(x){ return esc(x).replace(/\n/g,'<br>'); }
+  function who(n){ return n==='원장'?'원장님':n==='학원관리자'?'학원관리자':(n?n+' 선생님':'학원'); }
+  return '<h2 class="ct">💬 수강신청 문의</h2><div class="cs">반 선택·시간·승급 등 수강신청에 대해 궁금한 점을 남겨 주세요.</div>'+
+    '<div class="rpl">'+(S.문의||[]).map(function(m){
+      return '<div class="rmsg me"><div class="rb">'+br(m.내용)+'</div><div class="rt">'+t(m.작성일)+'</div></div>'+
+        (m.답장?'<div class="rmsg tc"><div class="rn">'+esc(who(m.답장자))+'</div><div class="rb">'+br(m.답장)+'</div><div class="rt">'+t(m.답장일)+'</div></div>'
+               :'<div class="rwait">학원에서 확인 후 답장해 드려요.</div>');
+    }).join('')+
+    '<textarea id="sg_in" rows="3" maxlength="500" placeholder="수강신청에 대해 궁금한 점을 적어 주세요."></textarea>'+
+    '<button class="rsend" id="sg_btn" onclick="sgAsk()">보내기</button>'+
+    '<div class="rnote">학원에만 전달되고, 다른 학부모님께는 보이지 않아요.</div></div>';
+}
+function sgAsk(){
+  var S=D&&D.수강신청, el=document.getElementById('sg_in'), b=document.getElementById('sg_btn'), v=(el.value||'').trim();
+  if(!S)return;
+  if(!v){ el.focus(); return; }
+  b.disabled=true; b.textContent='보내는 중…';
+  google.script.run.withSuccessHandler(function(list){
+    S.문의=list; var box=document.getElementById('sgask'); if(box)box.innerHTML=sgAskHtml(S);
+  }).withFailureHandler(function(e){
+    b.disabled=false; b.textContent='보내기'; alert((e&&e.message)||e);
+  }).sugangAsk(TOKEN, v);
+}
+function sgHome(S){
+  var mine=S.내반;
+  if(S.상태==='before') return '<button class="sghome" onclick="show(\'sg\')"><b>📅 2027 수업 시간표 안내</b><span>수강신청은 '+esc(sgWhen(S.열림))+'부터 · 시간표 보기 ›</span></button>';
+  if(mine) return '<button class="sghome ok" onclick="show(\'sg\')"><b>✅ 2027 수강신청 완료</b><span>'+esc(mine.이름)+' · 보기 ›</span></button>';
+  if(S.상태==='open') return '<button class="sghome" onclick="show(\'sg\')"><b>📝 2027 수강신청 중</b><span>11월 30일(월) 자정까지 · '+esc(S.대상)+' 반 신청하러 가기 ›</span></button>';
+  return '<button class="sghome end" onclick="show(\'sg\')"><b>📝 2027 수강신청 마감</b><span>신청하지 않으셨다면 학원으로 문의해 주세요 ›</span></button>';
+}
+function sgDraw(S){
+  D.수강신청=S;
+  var v=document.getElementById('v-sg'); if(v)v.innerHTML=sgView(S);
+  var hm=document.getElementById('sg-home'); if(hm)hm.innerHTML=sgHome(S);
+  var nd=document.getElementById('nd-sg'); if(nd)nd.hidden=!sgDot(S);
+}
+function sgLoad(){ if(SG_BUSY)return; google.script.run.withSuccessHandler(sgDraw).withFailureHandler(function(){}).getSugang(TOKEN); }
+// 수강신청 탭을 보고 있는 동안 1분마다 인원을 새로 받아 옴 (2026-11-16 원장님: 실시간 반영). 문의 글을 쓰는 중이면 건너뜀
+setInterval(function(){
+  var v=document.getElementById('v-sg'), t=document.getElementById('sg_in');
+  if(!v||v.hidden||document.hidden||!D||!D.수강신청||D.수강신청.상태==='hidden')return;
+  if(t&&(t.value||document.activeElement===t))return;
+  sgLoad();
+},60000);
+function sgRun(fn,arg,b){
+  if(SG_BUSY)return; SG_BUSY=true;
+  [].forEach.call(document.querySelectorAll('#v-sg .sgbtn'),function(x){x.disabled=true;});
+  if(b)b.textContent='…';
+  var r=google.script.run.withSuccessHandler(function(S){SG_BUSY=false;sgDraw(S);})
+    .withFailureHandler(function(e){SG_BUSY=false;alert(e.message||e);sgLoad();});
+  if(fn==='apply')r.sugangApply(TOKEN,arg); else r.sugangCancel(TOKEN);
+}
+function sgApply(id,b){ sgRun('apply',id,b); }
+function sgCancel(){ if(confirm('신청을 취소할까요?\n취소하면 그 자리는 다른 친구가 신청할 수 있어요.')) sgRun('cancel'); }
+// 달성 상자 속 왕관: 올해 왕관 + 이번 계절 보석
+function ysKingCrown(Y){
+  var y=String(Y.시작).slice(0,4), g={}, n=0;
+  crownYears(D.왕관).forEach(function(c){ if(c.year===y){ g=c.gems; n=c.n; } });
+  var s=crownSeason({회차:Y.회차,시작:Y.시작}); if(!g[s]){ g=Object.assign({},g); g[s]=Y.회차; n++; }
+  return crownGemSvg(g,n>=4);
+}
+function ysDraw(){ var v=document.getElementById('v-ys'); if(v)v.innerHTML=ysView(D.연산왕);
+  var hm=document.getElementById('ys-home'); if(hm)hm.innerHTML=ysHome(D.연산왕);
+  var nd=document.getElementById('nd-ys'); if(nd)nd.hidden=!ysDot(D.연산왕); }
+function ysDot(Y){ return Y.미리?!(Y.표지&&Y.표지!=='안됨'):!Y.날짜[Y.오늘]; }
+// 연산왕 왕관(A 동글동글 게임 왕관, 원장님 2026-10-21): 한 해에 왕관 하나. 연산왕을 달성할 때마다 그 계절 보석이 박힘.
+// 빈 보석 자리는 그리지 않음(얻은 것만 보여야 성취감) — 얻은 보석이 띠 가운데부터 나란히. 네 계절을 다 모으면 반짝이 별이 더해짐.
+// 계절 = 회차 이름의 봄·여름·가을·겨울, 없으면 시작한 달. 해 = 시작한 해.
+var GEM_ORDER=['봄','여름','가을','겨울'];
+var GEM={
+  봄:{n:'분홍 다이아',b:'#FF6FA2',e:'#E04A80'},
+  여름:{n:'사파이어',b:'#3E8BFF',e:'#2366D1'},
+  가을:{n:'토파즈',b:'#FF9F2E',e:'#E07A0A'},
+  겨울:{n:'다이아몬드',b:'#BFE6FF',e:'#7FBCE6'}
+};
+function crownSeason(b){
+  var m=String(b&&b.회차||'').match(/봄|여름|가을|겨울/); if(m)return m[0];
+  var mo=Number(String(b&&b.시작||'').slice(5,7));
+  return mo>=3&&mo<=5?'봄':mo>=6&&mo<=8?'여름':mo>=9&&mo<=10?'가을':'겨울';
+}
+// 뱃지 목록 → 해마다 {year, gems:{봄:회차이름,…}, n}
+function crownYears(k){
+  var by={}, out=[];
+  ((k&&k.뱃지)||[]).forEach(function(b){
+    var y=String(b.시작||'').slice(0,4)||'—', s=crownSeason(b);
+    if(!by[y]){ by[y]={year:y,gems:{},n:0}; out.push(by[y]); }
+    if(!by[y].gems[s]){ by[y].gems[s]=b.회차; by[y].n++; }
+  });
+  return out.sort(function(a,b){return b.year.localeCompare(a.year);});
+}
+function crownGemSvg(gems, done){
+  var got=GEM_ORDER.filter(function(x){return gems&&gems[x];}), n=got.length;
+  var body='<ellipse cx="60" cy="88" rx="40" ry="5" fill="#000" opacity=".08"/>'+
+    '<path d="M18 74L12 30Q11 24 17 27L36 42L55 14Q60 7 65 14L84 42L103 27Q109 24 108 30L102 74Z" fill="#F4B320"/>'+
+    '<path d="M18 74L12 30Q11 24 17 27L36 42L55 14Q58 10 60 9L60 74Z" fill="#FFD866"/>'+
+    '<circle cx="14" cy="26" r="6" fill="#FFE08A"/><circle cx="60" cy="9" r="7" fill="#FFE08A"/><circle cx="106" cy="26" r="6" fill="#FFE08A"/>'+
+    '<circle cx="12" cy="24" r="2" fill="#fff"/><circle cx="57.5" cy="6.5" r="2.3" fill="#fff"/><circle cx="104" cy="24" r="2" fill="#fff"/>'+
+    '<path d="M30 40L34 58" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>'+
+    '<rect x="14" y="66" width="92" height="20" rx="10" fill="#E9A100"/><rect x="14" y="66" width="92" height="8" rx="4" fill="#F7B92A"/>';
+  // 얻은 보석만, 띠 가운데부터 나란히 (자리 사이 19)
+  var gemsSvg=got.map(function(x,i){
+    var cx=60+(i-(n-1)/2)*19, g=GEM[x], r=n>=4?7:8;
+    return '<circle cx="'+cx+'" cy="76" r="'+r+'" fill="'+g.b+'" stroke="'+g.e+'" stroke-width="1.2"/>'+
+      '<path d="M'+(cx-5)+' 73Q'+cx+' 68 '+(cx+4)+' 73" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  }).join('');
+  // 네 계절을 다 모으면 반짝이 별
+  var star=function(x,y,r){ return '<path d="M'+x+' '+(y-r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+r)+'Q'+x+' '+y+' '+(x-r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-r)+'Z" fill="#fff" stroke="#F2B21B" stroke-width="1"/>'; };
+  var spark=done?star(8,52,6)+star(112,50,6)+star(34,12,4.5)+star(88,12,4.5):'';
+  return '<svg viewBox="0 0 120 96" aria-hidden="true">'+body+gemsSvg+spark+'</svg>';
+}
+// ─── 이름 옆 [🔔 알림] (2026-11-04 원장님: 알림이 안 뜬다는 말이 있어서)
+// 겉 페이지(web/index.html) 안이면(w=1) 맨 바깥 창(window.top = 겉 페이지)에 알림 허용·기기 등록을 맡김(postMessage).
+// 단추는 겉 페이지가 답을 줄 때만 보임 → 선생님 확인용(w=1이지만 겉 페이지 밖)에서는 답이 없어 안 보임(선생님 기기가 등록되지 않게).
+// 예전 링크로 직접 열었으면(w 없음) 단추가 바로 보이고, 누르면 알림 받는 새 주소(겉 페이지)로 옮겨 감.
+var BELL = '';
+function bellBtn(){
+  if(!TOKEN) return '';
+  return '<button class="bell'+(BELL==='on'?' on':'')+'" id="bell" onclick="bellGo()" aria-label="알림 켜기/끄기"'+(WRAPPED&&!BELL?' style="display:none"':'')+'>'+bellText()+'</button>';
+}
+// 2026-11-24 원장님: 오른쪽 위에서 켜고 끄기 — 켜짐이면 [끄기] = 겉 페이지가 이 기기 등록을 지움({soma:'push-off'})
+function bellText(){
+  return '<span class="ic">'+(BELL==='on'?'🔔':'🔕')+'</span>알림 '+(BELL==='on'?'ON':'OFF')+'<span class="sw"></span>';
+}
+function bellGo(){
+  if(!WRAPPED){ window.open(NEWURL,'_top'); return; }   // 예전 링크 → 알림 받는 새 주소
+  var b=document.getElementById('bell');
+  if(BELL==='on'){ if(!confirm('알림을 끌까요?\n새 배움일지가 올라와도 이 휴대폰으로 알려 드리지 않아요.'))return; }
+  if(b)b.classList.add('busy'); setTimeout(function(){ if(b)b.classList.remove('busy'); },8000);
+  try{ window.top.postMessage({soma:BELL==='on'?'push-off':'push'},'*'); }catch(e){}
+}
+window.addEventListener('message',function(ev){
+  var d=ev.data||{}; if(d.soma!=='push-state')return;
+  BELL=d.state||'off'; var b=document.getElementById('bell');
+  if(b){ b.innerHTML=bellText(); b.classList.toggle('on',BELL==='on'); b.classList.remove('busy'); b.style.display=''; }
+});
+if(WRAPPED){ try{ window.top.postMessage({soma:'push-state?'},'*'); }catch(e){} }
+// 이름 옆 왕관: 올해(가장 최근 해) 왕관에 박힌 보석 그대로. 최근 회차를 달성했으면 다음 회차 전까지 반짝임. 누르면 진열장
+function crownTag(k){
+  if(!k||!k.개수)return '';
+  var y=crownYears(k)[0];
+  var fc=kidFaceGet();
+  return '<button class="crown'+(k.빛남?' lit':'')+(fc?' face':'')+'" onclick="crownShelf()" title="연산왕 보석 '+k.개수+'개">'+(fc?kidFaceSvg(y.gems,y.n>=4,fc==='g'):crownGemSvg(y.gems,y.n>=4))+'<small>연산왕 💎'+k.개수+'</small></button>';
+}
+// 왕관 쓴 아이 얼굴 (2026-11-16 원장님: 연산왕 20회를 모두 채우면 이름 옆에). 그림 원본 guide/yeonsan_crown_boy.html·girl.html.
+// 왕관 띠에 그 해 얻은 계절 보석만 가운데부터 박힘(겨울은 다이아 모양). 남/여는 학부모가 왕관 진열장에서 한 번 고름(이 휴대폰에 기억).
+function kidFaceGet(){ try{ return localStorage.getItem('ysFace')||''; }catch(e){ return ''; } }
+function kidFaceSet(v){ try{ localStorage.setItem('ysFace',v); }catch(e){} var b=document.querySelector('.ysview'); if(b)b.remove();
+  var nm=document.getElementById('nm'); if(nm)nm.innerHTML=esc(D.이름)+crownTag(D.왕관); crownShelf(); }
+function kidFaceSvg(gems, done, girl){
+  var got=GEM_ORDER.filter(function(x){return gems&&gems[x];}), n=got.length;
+  var hair=girl
+    ? '<path d="M162 300C150 190 230 150 300 150C370 150 450 190 438 300L452 432Q446 462 414 458Q392 452 394 420L394 372L206 372L206 420Q208 452 186 458Q154 462 148 432Z" fill="#5a3a29"/>'
+    : '<circle cx="168" cy="330" r="30" fill="#ffd9bf"/><circle cx="432" cy="330" r="30" fill="#ffd9bf"/><circle cx="170" cy="332" r="15" fill="#ffc4a3"/><circle cx="430" cy="332" r="15" fill="#ffc4a3"/>'+
+      '<path d="M172 300C160 200 230 158 300 158C370 158 440 200 428 300C428 330 410 345 400 350L200 350C190 345 172 330 172 300Z" fill="#5a3a29"/>';
+  var face='<ellipse cx="300" cy="335" rx="128" ry="122" fill="#ffe4d1"/>'+
+    '<path d="M178 290C185 220 240 195 300 195C360 195 415 220 422 290C400 262 372 250 352 250C350 268 336 278 320 270C312 262 306 250 300 246C290 262 270 276 248 270C238 266 232 256 230 250C210 256 192 270 178 290Z" fill="#5a3a29"/>'+
+    (girl?'<g stroke="#2b2230" stroke-width="5" stroke-linecap="round"><path d="M232 318L222 310"/><path d="M236 312L230 302"/><path d="M368 318L378 310"/><path d="M364 312L370 302"/></g>':'')+
+    '<ellipse cx="252" cy="335" rx="22" ry="27" fill="#2b2230"/><ellipse cx="348" cy="335" rx="22" ry="27" fill="#2b2230"/>'+
+    '<circle cx="260" cy="324" r="8" fill="#fff"/><circle cx="356" cy="324" r="8" fill="#fff"/>'+
+    '<ellipse cx="210" cy="380" rx="26" ry="16" fill="#ff8fa3" opacity=".55"/><ellipse cx="390" cy="380" rx="26" ry="16" fill="#ff8fa3" opacity=".55"/>'+
+    '<path d="M270 380Q300 424 330 380Q300 390 270 380Z" fill="#e8546b" stroke="#c93a52" stroke-width="3" stroke-linejoin="round"/>'+
+    (girl?'<g transform="translate(176 268) rotate(-18)"><path d="M0 0L-26-16Q-32 0-26 16Z" fill="#ff7aa8" stroke="#c2407a" stroke-width="4"/><path d="M0 0L26-16Q32 0 26 16Z" fill="#ff7aa8" stroke="#c2407a" stroke-width="4"/><circle r="8" fill="#ff9ec0" stroke="#c2407a" stroke-width="4"/></g>':'');
+  var crown='<g transform="translate(300 172)"><path d="M-118 40L-128-52L-62-6L0-78L62-6L128-52L118 40Q0 62-118 40Z" fill="#ffc83d" stroke="#d98b12" stroke-width="7" stroke-linejoin="round"/>'+
+    '<path d="M-116 26Q0 46 116 26" stroke="#ffe9a6" stroke-width="6" fill="none" stroke-linecap="round"/>'+
+    '<circle cx="-128" cy="-56" r="15" fill="#ffd34d" stroke="#d98b12" stroke-width="6"/><circle cx="0" cy="-84" r="17" fill="#ffd34d" stroke="#d98b12" stroke-width="6"/><circle cx="128" cy="-56" r="15" fill="#ffd34d" stroke="#d98b12" stroke-width="6"/>'+
+    got.map(function(x,i){
+      var cx=(i-(n-1)/2)*52, g=GEM[x];
+      return x==='겨울'
+        ? '<path d="M'+cx+' -14L'+(cx+22)+' 8L'+cx+' 34L'+(cx-22)+' 8Z" fill="'+g.b+'" stroke="#3b8fd6" stroke-width="5" stroke-linejoin="round"/><path d="M'+(cx-7)+' 0L'+cx+' -7L'+(cx+6)+' 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'
+        : '<circle cx="'+cx+'" cy="10" r="18" fill="'+g.b+'" stroke="'+g.e+'" stroke-width="5"/><circle cx="'+(cx-5)+'" cy="4" r="5" fill="#fff" opacity=".9"/>';
+    }).join('')+'</g>';
+  var star=function(x,y,r){ return '<path d="M'+x+' '+(y-r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+r)+'Q'+x+' '+y+' '+(x-r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-r)+'Z" fill="#fff" stroke="#F2B21B" stroke-width="4"/>'; };
+  var spark=done?star(120,150,22)+star(480,140,22)+star(150,420,16)+star(456,410,16):'';
+  return '<svg class="kf" viewBox="96 58 408 408" aria-hidden="true">'+hair+face+crown+spark+'</svg>';
+}
+function crownShelfHtml(k){
+  return crownYears(k).map(function(y){
+    // 얻은 보석만 (못 모은 계절은 적지 않음)
+    var list=GEM_ORDER.filter(function(s){return y.gems[s];}).map(function(s){ return '<li class="got"><i style="background:'+GEM[s].b+'"></i>'+s+' · '+GEM[s].n+'<br><small>'+esc(y.gems[s])+'</small></li>'; }).join('');
+    return '<div class="crownyear'+(y.n>=4?' done':'')+'">'+crownGemSvg(y.gems,y.n>=4)+
+      '<div class="cyt">'+esc(y.year)+'년 연산왕 왕관'+(y.n>=4?'<br>✨ 네 계절 보석을 모두 모았어요!':'')+'</div><ul>'+list+'</ul></div>';
+  }).join('');
+}
+// 진열장 맨 위: 이름 옆에 띄울 얼굴 고르기 (남자아이 / 여자아이)
+function kidFacePick(k){
+  var y=crownYears(k)[0], fc=kidFaceGet();
+  var b=function(v,t){ return '<button type="button" class="kfp'+(fc===v?' on':'')+'" onclick="event.stopPropagation();kidFaceSet(\''+v+'\')">'+kidFaceSvg(y.gems,y.n>=4,v==='g')+'<span>'+t+'</span></button>'; };
+  return '<div class="kfpick" onclick="event.stopPropagation()"><div class="kfpt">'+(fc?'이름 옆 얼굴 바꾸기':'🎉 연산왕 달성! 이름 옆에 띄울 얼굴을 골라 주세요')+'</div><div class="kfrow">'+b('b','남자아이')+b('g','여자아이')+'</div></div>';
+}
+function crownShelf(){
+  var k=D.왕관; if(!k)return;
+  var box=document.createElement('div'); box.className='ysview'; box.onclick=function(){box.remove();};
+  box.innerHTML='<div class="ysvi"><div class="ysvt">👑 연산왕 왕관 · 보석 '+k.개수+'개 <span>✕</span></div>'+
+    '<div style="padding:4px 14px 16px">'+kidFacePick(k)+crownShelfHtml(k)+'<div class="shelfnote">연산왕을 달성할 때마다 그 계절 보석이 왕관에 하나씩 박혀요.</div></div></div>';
+  document.body.appendChild(box);
+}
+// 인증한 날에 찍히는 빨간 인주 도장 (날짜마다 기울기가 조금씩 달라 손으로 찍은 느낌). 방금 인증한 날은 쾅 찍히는 움직임
+var YS_NEW='';
+function ysStamp(d){
+  var n=0; for(var i=0;i<d.length;i++)n=(n*31+d.charCodeAt(i))%997;
+  var rot=-18+n%23, id='ysg'+d.replace(/-/g,'');
+  return '<svg class="stamp'+(d===YS_NEW?' pop':'')+'" viewBox="0 0 44 44" aria-label="인증 도장">'+
+    '<defs><filter id="'+id+'"><feTurbulence type="fractalNoise" baseFrequency="'+(0.9+n%5/10)+'" numOctaves="2" seed="'+n+'"/>'+
+    '<feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.7 1.45"/><feComposite in="SourceGraphic" operator="in"/></filter></defs>'+
+    '<g transform="rotate('+rot+' 22 22)" filter="url(#'+id+')" fill="none" stroke="#d7261e">'+
+      '<circle cx="22" cy="22" r="19.5" stroke-width="3"/><circle cx="22" cy="22" r="15.8" stroke-width="1.1"/>'+
+      '<path d="M22 8.6l1.2 2.5 2.7.3-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.3z" fill="#d7261e" stroke="none"/>'+
+      '<text x="22" y="27.5" text-anchor="middle" font-size="10.5" font-weight="900" fill="#d7261e" stroke="none" font-family="sans-serif" letter-spacing="-.4">연산왕</text>'+
+      '<path d="M13 31.5h18" stroke-width="1.2"/>'+
+    '</g></svg>';
+}
+// 사진 고르기 → 휴대폰에서 긴 쪽 1024px JPEG로 줄여서 올림 (원본 3~5MB → 약 150KB)
+function ysPick(kind){
+  var f=document.createElement('input'); f.type='file'; f.accept='image/*';
+  f.onchange=function(){
+    var file=f.files&&f.files[0]; if(!file)return;
+    var msg=document.getElementById('ysmsg'); msg.innerHTML='<div class="ysing">사진을 올리는 중이에요…</div>';
+    [].forEach.call(document.querySelectorAll('.ysbtn'),function(b){b.disabled=true;});
+    var url=URL.createObjectURL(file), img=new Image();
+    img.onload=function(){
+      var max=1024,w=img.naturalWidth,h=img.naturalHeight,r=Math.min(1,max/Math.max(w,h));
+      var c=document.createElement('canvas'); c.width=Math.round(w*r); c.height=Math.round(h*r);
+      var g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      google.script.run.withSuccessHandler(function(y){
+        YSP_={}; D.연산왕=y; if(kind==='인증')YS_NEW=y.오늘; ysDraw(); YS_NEW='';
+        // 이번 회차를 막 달성하면 왕관 뱃지를 바로 더함 (서버는 다음에 열 때 같은 값을 줌)
+        var K=D.왕관||{개수:0,뱃지:[]};
+        if(y.인정>=y.목표&&!K.뱃지.some(function(b){return b.회차===y.회차;})){
+          K.뱃지=K.뱃지.concat([{회차:y.회차,시작:y.시작}]); K.개수=K.뱃지.length; K.빛남=true; D.왕관=K;
+          var nm=document.getElementById('nm'); if(nm)nm.innerHTML=esc(D.이름)+crownTag(D.왕관); ysDraw();
+        }
+        document.getElementById('ysmsg').innerHTML='<div class="ysok">'+(kind==='표지'?'표지를 올렸어요. 이제 매일 인증할 수 있어요!':'오늘 인증 완료! 잘했어요 👏')+'</div>';
+      }).withFailureHandler(function(e){
+        [].forEach.call(document.querySelectorAll('.ysbtn'),function(b){b.disabled=false;});
+        document.getElementById('ysmsg').innerHTML='<div class="yserr">'+esc(e.message||e)+'</div>';
+      }).ysUpload(TOKEN, kind, c.toDataURL('image/jpeg',0.7));
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); [].forEach.call(document.querySelectorAll('.ysbtn'),function(b){b.disabled=false;});
+      document.getElementById('ysmsg').innerHTML='<div class="yserr">이 사진은 열 수 없어요. 다른 사진으로 해 주세요.</div>'; };
+    img.src=url;
+  };
+  f.click();
+}
+// 날짜를 누르면 그 사진 한 장만 불러와 크게 보여 줌 (한 번 본 사진은 기억)
+var YSP_={};
+function ysShow(d){
+  var box=document.createElement('div'); box.className='ysview'; box.onclick=function(){box.remove();};
+  box.innerHTML='<div class="ysvi"><div class="ysvt">'+(d==='표지'?'표지':md(d)+' 인증')+' <span>✕</span></div><div class="ysvp">불러오는 중…</div></div>';
+  document.body.appendChild(box);
+  function put(u){ var p=box.querySelector('.ysvp'); if(p)p.innerHTML=u?'<img src="'+u+'" alt="">':'사진이 없어요.'; }
+  if(YSP_[d])return put(YSP_[d]);
+  google.script.run.withSuccessHandler(function(u){ YSP_[d]=u; put(u); }).withFailureHandler(function(e){ put(''); }).ysPhoto(TOKEN, d);
+}
+// 보물섬 지도 (서버 ksTreasure_): 발견한 섬 🏝️ · 지금 가는 섬 ⛵(푼/문항) · 아직 안개 ☁️
+function ksMapHtml(t,book,showKan){
+  return t.지도.map(function(m){
+    var cur=-1; m.섬.some(function(x,k){ if(!x.발견){ cur=k; return true; } return false; });
+    return '<div style="margin-top:8px"><b>📘 '+esc(book(m.교재))+'</b>'+(cur<0?' 🎉 모든 섬 발견!':'')+'<div class="tsea">'+m.섬.map(function(x,k){
+      var st=x.발견?'got':k===cur?'now':'fog';
+      return '<div class="tis '+st+'"><div class="tic">'+(x.발견?'🏝️':k===cur?'⛵':'☁️')+'</div><div>'+(x.발견||k===cur?esc(x.이름):'???')+'</div>'+
+        (showKan?'<div class="tik">'+esc(x.칸)+'</div>':'')+(k===cur?'<div class="tip">'+x.푼+'/'+x.문항+'</div>':'')+'</div>';
+    }).join('')+'</div></div>';
+  }).join('');
+}
+// ─── 경시: 문항별 O·X 분석 + 성대경시 기출 점수 (서버 parent/Contest.js)
+function contestView(Q){
+  var pct=function(m,n){ return n?Math.round(m*100/n):0; };
+  var books=Q.분석.map(function(b){
+    var lv=b.칸.map(function(c){
+      return '<span>'+esc((c.파트?c.파트+' ':'')+c.레벨)+'</span><span class="kcp">'+c.푼+'/'+c.문항+'</span>'+
+        '<div class="qbar"><i style="width:'+pct(c.맞,c.푼)+'%"></i></div><span>'+(c.푼?pct(c.맞,c.푼)+'%':'-')+'</span>';
+    }).join('');
+    return '<div class="qbk"><div class="krw"><b>📘 '+esc(b.교재)+'</b><span class="kcp">'+b.푼+'/'+b.전체+'문항</span></div>'+
+      '<div class="qbar"><i style="width:'+pct(b.푼,b.전체)+'%"></i></div>'+
+      '<div class="kun">처음 풀 때 정답률 '+pct(b.맞,b.푼)+'%'+(b.고침?' · 다시 풀어 맞힌 문제 '+b.고침+'개':'')+(b.다음?'':' · 끝까지 풀었어요 🎉')+'</div>'+
+      '<div class="qlv">'+lv+'</div>'+
+      (b.다시수?'<div class="kun">🔁 다시 풀어 볼 문제 '+b.다시수+'개: '+esc(b.다시)+'</div>':'')+'</div>';
+  }).join('');
+  var anyPast=Q.기출.some(function(x){ return x.품; });
+  var past=Q.기출.map(function(x){
+    return '<div class="qpc'+(x.품?' got':'')+'">'+x.회+'회<b>'+(x.품?esc(x.점수||'-'):'·')+'</b></div>';
+  }).join('');
+  var rows=Q.수업.map(function(x){
+    var what=x.출석==='결석'?'결석':esc(x.교재)+(x.기출?(x.점수?' · '+esc(x.점수)+'점':''):(x.문항?' · '+esc(x.문항)+'번':''));
+    return '<div class="kli"><div class="krw"><b>'+esc(md(x.날짜))+'</b></div>'+
+      '<div class="kun">'+what+(x.틀린번호?' · 틀린 번호 '+esc(x.틀린번호):'')+'</div>'+(x.과제?'<div class="khw"><b>📝 과제</b>'+esc(x.과제)+'</div>':'')+
+      // 오답 분석·코멘트 따로 (2026-11-18 원장님)
+      (x.분석?'<div class="kan"><b>🔍 오답 분석</b>'+esc(x.분석).replace(/\n/g,'<br>')+'</div>':'')+
+      (x.코멘트?'<div class="kcm"><b>💬 코멘트</b>'+esc(x.코멘트).replace(/\n/g,'<br>')+'</div>':'')+'</div>';
+  }).join('');
+  var treasure=Q.보물&&Q.보물.상자?ksAvatarHtml(Q.보물):'';   // 2026-11-04: 보물섬 → 별 모으기·포인트 상자
+  var diag=(Q.진단||[]).map(diagHtml).join('');
+  // 지금 과제 — 경시 탭 맨 위에 크게 (2026-11-04 원장님: 과제가 눈에 안 띈다). Q.수업은 최근 먼저
+  var hw=(Q.수업||[]).filter(function(x){ return x.과제; })[0];
+  var hwCard=hw?'<section class="hwnow"><div class="hwh">📝 이번 과제 <span>'+esc(md(hw.날짜))+' 수업에서 냄</span></div>'+
+      '<div class="hwb">'+esc(hw.과제)+'</div></section>':'';
+  // 차례 (2026-11-04 원장님): 이번 과제 → 수업 기록 → 별 모으기 → 진단 → 교재 분석 → 기출 → 원장님께 남기기
+  return hwCard+
+    '<section class="c"><h2 class="ct">수업 기록</h2>'+(rows||'<div class="empty">아직 기록이 없습니다.</div>')+'</section>'+
+    treasure+diag+'<section class="c"><h2 class="ct">🏆 경시 수업</h2>'+
+      '<div class="cs">프리미엄 멕스 교재로 아이 속도에 맞춰 나아가고(4·5점 문제 위주 설명), 교재를 마치면 성대경시 기출문제를 풀어요. 지금까지 '+Q.출석+'번 수업했어요. 문항마다 푼 결과를 모아 레벨별 정답률을 보여 드려요(Level 1 쉬움 → Level 4 어려움).</div>'+
+      (books||'<div class="empty">첫 수업이 끝나면 여기에 쌓여요.</div>')+'</section>'+
+    (anyPast?'<section class="c"><h2 class="ct">성대경시 기출 점수</h2><div class="qpast">'+past+'</div></section>':'')+
+    (Q.글날짜?'<section class="c" id="ksp_box">'+kspReplyHtml(Q)+'</section>':'');
+}
+// ─── 경시 「⭐ 별 모으기 → 🎁 포인트 상자」 (서버 kspAvatar_, 2026-11-04 원장님: 단순하게) — 별 10개마다 상자 = 데스크 쿠폰
+function ksAvatarHtml(m){
+  var pct=Math.round(((m.별%m.상자당)/m.상자당)*100);
+  var boxes=m.상자.map(function(x){
+    return '<div class="stg ok"><span>'+esc(x.이름)+'</span>'+(x.지급?'<span class="cp got">🎟️ 쿠폰 받음 · '+esc(md(x.지급))+'</span>':'<span class="cp now">🎟️ 데스크에서 쿠폰 받기!</span>')+'</div>';
+  }).join('');
+  return '<section class="c spc"><div class="vtop"><div><div class="vm">경시 · '+esc(md(m.끝))+'까지</div>'+
+      '<div class="vt">⭐ 별 모으기</div></div><div class="vs">🎁 '+m.상자.length+'개</div></div>'+
+    '<div class="stars"><div class="sv">⭐ '+m.별+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="nx">다음 상자까지 ⭐'+m.다음까지+'</div></div>'+
+    (boxes?'<div class="stgs">'+boxes+'</div>':'')+
+    '<div class="cs" style="line-height:1.7;margin-top:8px">· 경시 수업에 출석하면 수업 태도에 따라 별을 받아요. (매우 좋음 ⭐⭐⭐ · 좋음 ⭐⭐ · 노력 중 ⭐)<br>'+
+    '· 별 '+m.상자당+'개를 모을 때마다 🎁 포인트 상자가 열려요. 학원 데스크에서 쿠폰으로 받아 가세요.</div></section>';
+}
+// ─── 경시: 원장님께 남기기 (2026-11-04 원장님). 학부모답글 시트에 가장 최근 경시 수업 날짜로 쌓임 → 선생님 앱 학부모 글에서 답장
+function kspReplyHtml(Q){
+  function t(s){ s=String(s||''); return s? Number(s.slice(5,7))+'/'+Number(s.slice(8,10))+' '+s.slice(11,16) : ''; }
+  function br(s){ return esc(s).replace(/\n/g,'<br>'); }
+  return '<div class="rpl" style="margin-top:0"><small>💬 원장님께 남기기</small>'+
+    (Q.답글||[]).map(function(m){
+      return '<div class="rmsg me"><div class="rb">'+br(m.내용)+'</div><div class="rt">'+t(m.작성일)+'</div></div>'+
+        (m.답장?'<div class="rmsg tc"><div class="rn">'+esc(m.답장자==='학원관리자'?'학원관리자':'원장님')+'</div><div class="rb">'+br(m.답장)+'</div><div class="rt">'+t(m.답장일)+'</div></div>'
+               :'<div class="rwait">원장님이 확인 후 답장해 드려요.</div>');
+    }).join('')+
+    '<textarea id="ksp_in" rows="2" maxlength="500" placeholder="경시 수업에 대해 궁금한 점이나 전할 말을 남겨 주세요."></textarea>'+
+    '<button class="rsend" id="ksp_btn" onclick="kspSend()">보내기</button>'+
+    '<div class="rnote">원장님께만 전달되고, 다른 학부모님께는 보이지 않아요.</div></div>';
+}
+function kspSend(){
+  var Q=D&&D.경시, el=document.getElementById('ksp_in'), b=document.getElementById('ksp_btn'), v=(el.value||'').trim();
+  if(!Q||!Q.글날짜)return;
+  if(!v){ el.focus(); return; }
+  b.disabled=true; b.textContent='보내는 중…';
+  google.script.run.withSuccessHandler(function(){
+    var now=new Date(), p=function(x){ return ('0'+x).slice(-2); };
+    Q.답글=(Q.답글||[]).concat([{ 내용:v, 작성일:now.getFullYear()+'-'+p(now.getMonth()+1)+'-'+p(now.getDate())+' '+p(now.getHours())+':'+p(now.getMinutes()) }]);
+    var box=document.getElementById('ksp_box'); if(box)box.innerHTML=kspReplyHtml(Q);
+  }).withFailureHandler(function(e){
+    b.disabled=false; b.textContent='보내기'; alert((e&&e.message)||e);
+  }).sendReply(TOKEN, Q.글날짜, v);
+}
+
+// 진단 테스트 결과 하나 (서버 kspDiag_): 점수 · 영역별 · 난이도별 정답률 · 강한 부분 / 보완할 부분 안내
+function diagHtml(d){
+  var pct=function(m,n){ return n?Math.round(m*100/n):0; };
+  var bars=function(L){ return '<div class="qlv">'+L.map(function(x){
+    var r=pct(x.맞,x.문항), weak=x.문항>=2&&r<=50;
+    return '<span>'+esc(x.이름)+'</span><span class="kcp">'+x.맞+'/'+x.문항+'</span>'+
+      '<div class="qbar"><i'+(weak?' class="w"':'')+' style="width:'+r+'%"></i></div><span>'+r+'%</span>';
+  }).join('')+'</div>'; };
+  var msg=[];
+  if(d.강점.length)msg.push('<b class="g">💪 강한 부분</b> '+esc(d.강점.join(', '))+' — 이 영역은 안정적으로 해결했어요.');
+  if(d.보완.length)msg.push('<b class="w">🎯 보완할 부분</b> '+esc(d.보완.join(', '))+' — 앞으로 수업에서 이 유형을 집중해서 연습해요.');
+  if(d.안정.length||d.도전.length)msg.push('📶 '+(d.안정.length?esc(d.안정.join('·'))+' 단계는 안정적이에요. ':'')+(d.도전.length?esc(d.도전.join('·'))+' 단계 문제를 더 연습하면 좋아요.':''));
+  var wr=d.문항.filter(function(q){ return !q.ok; });
+  if(wr.length)msg.push('🔁 다시 보면 좋은 문제: '+wr.map(function(q){ return q.번호+'번 '+esc(q.내용); }).join(', '));
+  var sc=Math.round(d.점수*100/(d.만점||100));
+  return '<section class="c"><details class="dgf"><summary><h2 class="ct"><span>🩺 '+esc(d.표시)+' 결과 · '+sc+'점</span><i><span class="o">펼치기 ▾</span><span class="c">접기 ▴</span></i></h2></summary>'+
+    '<div class="cs">'+esc(md(d.날짜))+' · 성대경시(성균관대 주최 전국 수학 학력 경시대회) 기출 15문항으로 본 진단이에요. 난이도는 배점 기준(2점 기본 · 3점 응용 · 4점 심화 · 5점 최상위)입니다.</div>'+
+    // 100점 만점으로 환산해 보여 줌 (2026-11-04 원장님) — 시트에는 50점 만점 점수 그대로
+    '<div class="dsc"><b>'+Math.round(d.점수*100/(d.만점||100))+'</b><span>/ 100점 · '+d.문항수+'문항 중 '+d.맞+'문항 맞음</span></div>'+
+    '<div class="dlb">영역별 정답률</div>'+bars(d.영역)+
+    '<div class="dlb">난이도별 정답률</div>'+bars(d.난이도)+
+    (msg.length?'<div class="dmsg">'+msg.join('<br>')+'</div>':'')+'</details></section>';
+}
+
+// ─── 노하우: 행성 정복 여정 + 포트폴리오 (서버 parent/Knowhow.js)
+var KFLAG={금:'🥇',은:'🥈',동:'🥉',흰:'🏳️'};
+function knowView(K){
+  var map=K.행성.map(function(p,i){
+    var g=K.지금[i];
+    return '<div class="kpl'+(g?' got':'')+'"><div class="kpi">'+(g?KFLAG[g.깃발]:'🪐')+'</div><div class="kpn">'+esc(p)+'</div>'+
+      (g?'<div class="kpd">'+esc(md(g.날짜))+'</div>':'')+'</div>';
+  }).join('');
+  var sys=K.정복.map(function(s){
+    return '<div class="krw"><span>🌌 태양계 '+s.번호+' 정복 '+s.깃발.map(function(f){return KFLAG[f];}).join('')+'</span>'+
+      '<span class="kcp">'+(s.쿠폰?'🎟️ 쿠폰 받음':'🎟️ 데스크에서 쿠폰 받기')+'</span></div>';
+  }).join('');
+  var books=K.책.map(function(b){
+    return '<div class="krw"><span>📘 노하우 '+esc(b.교재)+'</span><span class="kcp">'+b.강.length+'강 · '+b.횟수+'회</span></div>'+
+      (b.강.length?'<div class="kun">'+b.강.map(esc).join(' · ')+'</div>':'');
+  }).join('');
+  var rows=K.수업.map(function(x){
+    return '<div class="kli"><div class="krw"><b>'+esc(md(x.날짜))+'</b><span>'+KFLAG[x.깃발]+' '+esc(x.행성)+' · ⭐'+x.별+'</span></div>'+
+      '<div class="kun">노하우 '+esc(x.교재)+' · '+esc(x.강)+'</div>'+(x.코멘트?'<div class="kcm">'+esc(x.코멘트)+'</div>':'')+'</div>';
+  }).join('');
+  return '<section class="c spc"><h2 class="ct">🚩 행성 정복 여행</h2>'+
+      '<div class="cs" style="color:#fff;opacity:.85">노하우 수업에 올 때마다 다음 행성에 깃발을 꽂아요. 과제와 수업 태도가 좋을수록 빛나는 깃발! 8개 행성을 모두 정복하면 데스크에서 쿠폰을 받아요.</div>'+
+      '<div class="kmap">'+map+'</div>'+
+      '<div class="kmsg">지금 태양계 '+(K.완성+1)+' · '+K.지금.length+'/8 정복 · 모은 별 ⭐'+K.별+'<br>🥇 별 5~6 · 🥈 3~4 · 🥉 1~2</div>'+
+    '</section>'+
+    (sys?'<section class="c"><h2 class="ct">정복한 태양계</h2>'+sys+'</section>':'')+
+    '<section class="c"><h2 class="ct">📚 포트폴리오 · 들은 책</h2>'+(books||'<div class="empty">첫 수업이 끝나면 여기에 쌓여요.</div>')+'</section>'+
+    '<section class="c"><h2 class="ct">수업 기록</h2>'+(rows||'<div class="empty">아직 기록이 없습니다.</div>')+'</section>';
+}
+
+// ─── 탭
+function show(name){
+  [].forEach.call(document.querySelectorAll('.view'),function(v){ v.hidden = v.id!=='v-'+name; });
+  [].forEach.call(document.querySelectorAll('.nav button'),function(b){ b.classList.toggle('on', b.id==='nb-'+name); });
+  // 평가·클리닉은 탭을 열면 본 것으로 보고 빨간 점을 끔 (수업은 날짜를 열어야 꺼짐)
+  if(name==='rec'||name==='clinic'){ var nd=document.getElementById('nd-'+name); if(nd)nd.hidden=true; }
+  if(name==='class'){ var nc=document.getElementById('nb-class'); if(nc)nc.classList.remove('hot'); }   // 수업 탭을 열면 아이콘 통통 튀기 멈춤
+  if(name==='sg') sgLoad();   // 수강신청 탭을 열 때마다 신청 인원을 새로 받아 옴
+  window.scrollTo(0,0);
+}
+function go(id){
+  var e=document.getElementById(id); if(!e)return;
+  var v=e.closest?e.closest('.view'):null;
+  if(v&&v.hidden)show(v.id.slice(2));
+  setTimeout(function(){ e.scrollIntoView({behavior:'smooth',block:'start'}); },30);
+}
+
+// ─── 클리닉 그림
+// 단계별 아이템 순서는 parent/Code.js CLINIC.STAGES의 items와 같아야 함.
+// space(우주인, viewBox 0 0 200 250): back은 몸 뒤에 그릴 번호(산소통), front는 몸 위에 그리는 순서. 다 입으면 우주선 장면.
+// ship(우주선 안): 좌석 4개에 친구 한 마리씩, 빈자리는 그림자.
+var CHAR_BASE=
+  '<rect x="80" y="182" width="17" height="46" rx="7" fill="#3d5a80"/><rect x="103" y="182" width="17" height="46" rx="7" fill="#3d5a80"/>'+
+  '<ellipse cx="86" cy="231" rx="13" ry="7" fill="#4a4a4a"/><ellipse cx="114" cy="231" rx="13" ry="7" fill="#4a4a4a"/>'+
+  '<rect x="48" y="124" width="18" height="54" rx="9" fill="#ffd9b8" transform="rotate(12 57 124)"/>'+
+  '<rect x="134" y="124" width="18" height="54" rx="9" fill="#ffd9b8" transform="rotate(-12 143 124)"/>'+
+  '<circle cx="46" cy="178" r="9" fill="#ffd9b8"/><circle cx="154" cy="178" r="9" fill="#ffd9b8"/>'+
+  '<path d="M70 120 Q100 110 130 120 L134 188 Q100 195 66 188 Z" fill="#6fa8dc"/>'+
+  '<rect x="92" y="106" width="16" height="16" fill="#f5c9a3"/>'+
+  '<circle cx="100" cy="78" r="38" fill="#ffd9b8"/>'+
+  '<path d="M62 76 Q62 38 100 38 Q138 38 138 76 Q128 56 112 58 Q100 50 86 58 Q72 57 62 76Z" fill="#5a3825"/>'+
+  '<circle cx="87" cy="82" r="4.5" fill="#2b2b2b"/><circle cx="113" cy="82" r="4.5" fill="#2b2b2b"/>'+
+  '<circle cx="88.5" cy="80.5" r="1.4" fill="#fff"/><circle cx="114.5" cy="80.5" r="1.4" fill="#fff"/>'+
+  '<ellipse cx="78" cy="94" rx="6" ry="4" fill="#ff9e9e" opacity=".55"/><ellipse cx="122" cy="94" rx="6" ry="4" fill="#ff9e9e" opacity=".55"/>'+
+  '<path d="M91 99 Q100 107 109 99" stroke="#7a3b2e" stroke-width="3" fill="none" stroke-linecap="round"/>';
+var CHAR={
+  // 10월: 우주인 장비 5가지를 입음 → 다 입으면 우주선에 타는 장면 (rocket:true)
+  space:{back:[3],front:[0,1,2,4],rocket:true,parts:[
+    // 0 우주복
+    '<rect x="77" y="182" width="22" height="40" rx="8" fill="#f4f6fa" stroke="#c4ccd7" stroke-width="2"/>'+
+    '<rect x="101" y="182" width="22" height="40" rx="8" fill="#f4f6fa" stroke="#c4ccd7" stroke-width="2"/>'+
+    '<rect x="46" y="122" width="22" height="48" rx="10" fill="#f4f6fa" stroke="#c4ccd7" stroke-width="2" transform="rotate(12 57 124)"/>'+
+    '<rect x="132" y="122" width="22" height="48" rx="10" fill="#f4f6fa" stroke="#c4ccd7" stroke-width="2" transform="rotate(-12 143 124)"/>'+
+    '<path d="M68 119 Q100 109 132 119 L136 190 Q100 197 64 190 Z" fill="#f4f6fa" stroke="#c4ccd7" stroke-width="2"/>'+
+    '<rect x="87" y="138" width="26" height="18" rx="4" fill="#dfe6ee"/>'+
+    '<circle cx="94" cy="147" r="2.8" fill="#ff5a5f"/><circle cx="100" cy="147" r="2.8" fill="#2f6fed"/><circle cx="106" cy="147" r="2.8" fill="#ffc83d"/>'+
+    '<circle cx="121" cy="130" r="6" fill="#2f6fed"/><path d="M118 131 L121 127 L124 131" stroke="#fff" stroke-width="1.5" fill="none"/>',
+    // 1 우주 부츠
+    '<rect x="74" y="210" width="26" height="22" rx="7" fill="#eef1f5" stroke="#8d99a8" stroke-width="2"/><rect x="74" y="228" width="26" height="7" rx="3" fill="#8d99a8"/>'+
+    '<rect x="100" y="210" width="26" height="22" rx="7" fill="#eef1f5" stroke="#8d99a8" stroke-width="2"/><rect x="100" y="228" width="26" height="7" rx="3" fill="#8d99a8"/>',
+    // 2 우주 장갑
+    '<circle cx="46" cy="178" r="12" fill="#ff8a3d" stroke="#d96a1f" stroke-width="2"/><rect x="38" y="164" width="16" height="6" rx="3" fill="#d96a1f" transform="rotate(12 46 167)"/>'+
+    '<circle cx="154" cy="178" r="12" fill="#ff8a3d" stroke="#d96a1f" stroke-width="2"/><rect x="146" y="164" width="16" height="6" rx="3" fill="#d96a1f" transform="rotate(-12 154 167)"/>',
+    // 3 산소통 (등 뒤)
+    '<rect x="58" y="104" width="84" height="76" rx="14" fill="#b8c2cf" stroke="#8b97a6" stroke-width="3"/>'+
+    '<rect x="60" y="94" width="16" height="22" rx="7" fill="#9aa6b5"/><rect x="124" y="94" width="16" height="22" rx="7" fill="#9aa6b5"/>',
+    // 4 헬멧
+    '<ellipse cx="100" cy="124" rx="31" ry="8" fill="#cfd6df" stroke="#9aa6b5" stroke-width="2"/>'+
+    '<circle cx="100" cy="78" r="50" fill="#bfe3ff" fill-opacity=".28" stroke="#fff" stroke-width="6"/>'+
+    '<path d="M64 64 Q72 42 96 35" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>'
+  ]},
+  // 11월·12월: 우주선 안 좌석 4개에 함께 여행할 친구가 한 마리씩 앉음 (순서는 parent/Code.js THEMES.items와 같게)
+  ship:{ship:true,parts:[CAT(),
+    dog({fur:'#e8a25a',light:'#fff3e3',earC:'#d98b40'}),MONKEY(),HEN()]}
+};
+
+// ─── 동물 한 마리 (가로세로 100 칸 안에 그림, 얼굴 중심 50,48)
+function EYES(){ return '<circle cx="42" cy="46" r="3.4" fill="#222"/><circle cx="58" cy="46" r="3.4" fill="#222"/>'+
+  '<circle cx="43.2" cy="44.8" r="1.1" fill="#fff"/><circle cx="59.2" cy="44.8" r="1.1" fill="#fff"/>'+
+  '<ellipse cx="36" cy="54" rx="4" ry="2.6" fill="#ff9e9e" opacity=".5"/><ellipse cx="64" cy="54" rx="4" ry="2.6" fill="#ff9e9e" opacity=".5"/>'; }
+function SMILE(){ return '<path d="M46 58 Q50 61 54 58" stroke="#222" stroke-width="1.4" fill="none" stroke-linecap="round"/>'; }
+// o: fur(털) belly(배) back(몸 뒤: 꼬리) body(몸 직접 그릴 때) bodyX(몸 위 무늬) ears(머리 뒤) r(머리 크기)
+//    over(머리 위 무늬) muzzle(주둥이) nose(코·입) top(맨 위: 볏)
+function critter(o){
+  var line=o.fur==='#ffffff'?' stroke="#e3e3e3" stroke-width="1.2"':'';
+  var body=o.body!==undefined?o.body:
+    '<ellipse cx="50" cy="80" rx="20" ry="15" fill="'+o.fur+'"'+line+'/><ellipse cx="50" cy="84" rx="11" ry="10" fill="'+o.belly+'"/>'+
+    '<ellipse cx="41" cy="94" rx="6" ry="4" fill="'+o.belly+'"'+line+'/><ellipse cx="59" cy="94" rx="6" ry="4" fill="'+o.belly+'"'+line+'/>';
+  return (o.back||'')+body+(o.bodyX||'')+(o.ears||'')+
+    '<circle cx="50" cy="48" r="'+(o.r||22)+'" fill="'+o.fur+'"'+line+'/>'+(o.over||'')+
+    (o.muzzle!==undefined?o.muzzle:'<ellipse cx="50" cy="57" rx="11" ry="8" fill="'+o.belly+'"/>')+EYES()+
+    (o.nose!==undefined?o.nose:'<ellipse cx="50" cy="53" rx="3.6" ry="2.7" fill="#222"/>'+SMILE())+(o.top||'');
+}
+function CAT(){ return critter({fur:'#f2a65a',belly:'#fff1e0',r:21,
+  back:'<path d="M66 86 Q90 86 86 64 Q84 54 77 56" stroke="#f2a65a" stroke-width="6" fill="none" stroke-linecap="round"/>',
+  bodyX:'<path d="M34 74 Q38 78 36 84 M66 74 Q62 78 64 84" stroke="#d9822b" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+  ears:'<polygon points="30,40 32,17 47,30" fill="#f2a65a"/><polygon points="33,35 34,24 42,31" fill="#ffb6c9"/>'+
+    '<polygon points="70,40 68,17 53,30" fill="#f2a65a"/><polygon points="67,35 66,24 58,31" fill="#ffb6c9"/>',
+  over:'<path d="M44 29 L46 35 M50 28 L50 35 M56 29 L54 35" stroke="#d9822b" stroke-width="2.4" stroke-linecap="round"/>',
+  muzzle:'',
+  nose:'<polygon points="47.5,52.5 52.5,52.5 50,55.5" fill="#ff8fb1"/>'+
+    '<path d="M50 55.5 Q47.5 59 45 57 M50 55.5 Q52.5 59 55 57" stroke="#444" stroke-width="1.3" fill="none" stroke-linecap="round"/>'+
+    '<g stroke="#777" stroke-width="1" stroke-linecap="round"><line x1="26" y1="51" x2="39" y2="53"/><line x1="26" y1="57" x2="39" y2="56"/>'+
+    '<line x1="74" y1="51" x2="61" y2="53"/><line x1="74" y1="57" x2="61" y2="56"/></g>'}); }
+function dog(o){
+  return critter({fur:o.fur,belly:o.light,
+    back:'<path d="M68 82 Q86 76 82 60" stroke="'+o.fur+'" stroke-width="6" fill="none" stroke-linecap="round"/>',
+    ears:'<polygon points="30,40 33,16 47,30" fill="'+o.earC+'"/><polygon points="33,35 35,23 43,31" fill="#f6c1b5"/>'+
+      '<polygon points="70,40 67,16 53,30" fill="'+o.earC+'"/><polygon points="67,35 65,23 57,31" fill="#f6c1b5"/>',
+    nose:'<ellipse cx="50" cy="53" rx="4" ry="3" fill="#222"/>'+SMILE()+'<ellipse cx="50" cy="62.5" rx="2.6" ry="3" fill="#ff7f9f"/>'});
+}
+function MONKEY(){ return critter({fur:'#8d5a3b',belly:'#f3d2b3',
+  back:'<path d="M68 86 Q92 84 86 66 Q82 58 76 64" stroke="#8d5a3b" stroke-width="5" fill="none" stroke-linecap="round"/>',
+  ears:'<circle cx="27" cy="48" r="9" fill="#8d5a3b"/><circle cx="27" cy="48" r="5" fill="#f3d2b3"/><circle cx="73" cy="48" r="9" fill="#8d5a3b"/><circle cx="73" cy="48" r="5" fill="#f3d2b3"/>',
+  over:'<path d="M50 38 Q41 32 36 40 Q31 50 36 58 Q42 68 50 68 Q58 68 64 58 Q69 50 64 40 Q59 32 50 38Z" fill="#f3d2b3"/>',
+  muzzle:'<ellipse cx="50" cy="59" rx="9" ry="6.5" fill="#f7dcc4"/>',
+  nose:'<circle cx="48" cy="56" r="1.1" fill="#5a3622"/><circle cx="52" cy="56" r="1.1" fill="#5a3622"/>'+
+    '<path d="M44 61 Q50 66 56 61" stroke="#5a3622" stroke-width="1.4" fill="none" stroke-linecap="round"/>'}); }
+function HEN(){ return critter({fur:'#ffffff',belly:'#ffffff',r:19,
+  back:'<path d="M64 74 Q86 58 82 82 Z" fill="#e74c3c"/><path d="M64 80 Q88 70 80 90 Z" fill="#f39c12"/>',
+  body:'<ellipse cx="50" cy="80" rx="20" ry="16" fill="#fff" stroke="#e3e3e3" stroke-width="1.2"/>'+
+    '<ellipse cx="60" cy="80" rx="7" ry="10" fill="#f3f3f3" stroke="#ddd" stroke-width="1"/>'+
+    '<path d="M44 95 v5 M56 95 v5 M41 100 h6 M53 100 h6" stroke="#f39c12" stroke-width="2.5" stroke-linecap="round"/>',
+  muzzle:'',
+  nose:'<polygon points="45,53 55,53 50,60" fill="#f6b93b"/><ellipse cx="50" cy="63.5" rx="3" ry="4" fill="#e53935"/>',
+  top:'<circle cx="44" cy="31" r="5" fill="#e53935"/><circle cx="50" cy="28" r="6" fill="#e53935"/><circle cx="56" cy="31" r="5" fill="#e53935"/>'}); }
+
+// 우주선 (10월 완성 장면)
+function ROCKET(){
+  return '<g transform="translate(222 30)">'+
+    '<path d="M38 0 Q70 40 66 120 L10 120 Q6 40 38 0Z" fill="#f4f6fa" stroke="#c4ccd7" stroke-width="2"/>'+
+    '<path d="M38 0 Q52 16 58 30 L18 30 Q24 16 38 0Z" fill="#ff5a5f"/>'+
+    '<circle cx="38" cy="56" r="13" fill="#7cc4ff" stroke="#8d99a8" stroke-width="4"/><circle cx="34" cy="52" r="4" fill="#fff" opacity=".7"/>'+
+    '<path d="M10 92 L-8 128 L12 120Z M66 92 L84 128 L64 120Z" fill="#ff5a5f"/>'+
+    '<rect x="26" y="88" width="24" height="32" rx="5" fill="#dfe6ee" stroke="#9aa6b5" stroke-width="2"/>'+
+    '<path d="M20 122 Q38 160 56 122Z" fill="#ffb300"/><path d="M28 122 Q38 146 48 122Z" fill="#fff3b0"/></g>';
+}
+
+// got = 얻은 개수, pop = 새로 얻어서 튀어나오게 할 번호(없으면 -1), names = 동물 이름(우주선 테마)
+function charSvg(theme, got, pop, done, names){
+  var C=CHAR[theme]||CHAR.space;
+  function part(i){ return i<got ? '<g'+(i===pop?' class="pop"':'')+'>'+C.parts[i]+'</g>' : ''; }
+  if(!C.ship){
+    var kid=C.back.map(part).join('')+CHAR_BASE+C.front.map(part).join('');
+    if(!(done&&C.rocket))
+      return '<svg class="char'+(done?' done':'')+'" viewBox="0 0 200 250" role="img" aria-label="우주인 캐릭터">'+kid+'</svg>';
+    // 장비 완성 → 우주선 앞으로 이동
+    return '<svg class="char coll done" viewBox="0 0 320 250" role="img" aria-label="우주선에 타는 우주인">'+
+      '<g transform="translate(6 18) scale(.9)">'+kid+'</g>'+
+      '<path d="M178 150 Q200 120 222 140" stroke="#ffe58a" stroke-width="3" stroke-dasharray="6 6" fill="none"/>'+
+      '<polygon points="222,140 212,138 218,130" fill="#ffe58a"/>'+ROCKET()+'</svg>';
+  }
+  // 우주선 안: 창밖 우주 + 좌석 4개. 빈 좌석에는 친구 그림자 + ?
+  var seats=C.parts.map(function(p,i){
+    var x=i*80, has=i<got;
+    return '<g transform="translate('+x+' 0)">'+
+      '<rect x="12" y="104" width="56" height="82" rx="14" fill="#3b4a8a" stroke="#5c6fb8" stroke-width="2"/>'+
+      '<rect x="8" y="176" width="64" height="18" rx="8" fill="#2f3c74"/>'+
+      '<g transform="translate(1 102) scale(.78)">'+
+        (has ? '<g'+(i===pop?' class="pop"':'')+'>'+p+'</g>'
+             : '<g filter="url(#silw)" opacity=".22">'+p+'</g><text x="50" y="62" text-anchor="middle" font-size="28" font-weight="900" fill="#fff" opacity=".6">?</text>')+
+      '</g>'+
+      '<text x="40" y="214" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" opacity="'+(has?'.95':'.45')+'">'+
+        (has?esc((names||[])[i]||''):'???')+'</text></g>';
+  }).join('');
+  return '<svg class="char coll'+(done?' done':'')+'" viewBox="0 0 320 226" role="img" aria-label="우주선 친구 좌석">'+
+    '<defs><filter id="silw"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter></defs>'+
+    '<rect x="0" y="0" width="320" height="226" rx="16" fill="#1d2246"/>'+
+    '<rect x="50" y="12" width="220" height="74" rx="37" fill="#0b0f2e" stroke="#8fa3c7" stroke-width="6"/>'+
+    '<g fill="#fff"><circle cx="86" cy="34" r="1.3"/><circle cx="130" cy="62" r="1"/><circle cx="160" cy="28" r="1.5"/><circle cx="182" cy="66" r="1"/><circle cx="246" cy="58" r="1.2"/><circle cx="112" cy="44" r=".9"/></g>'+
+    '<circle cx="96" cy="56" r="11" fill="#4a90e2"/><path d="M89 52 Q94 47 99 52 Q96 58 90 58Z M98 60 Q103 58 104 63 Q100 66 97 64Z" fill="#6cc070"/>'+
+    '<circle cx="222" cy="42" r="15" fill="#f4a261"/><ellipse cx="222" cy="42" rx="26" ry="6" fill="none" stroke="#ffd29d" stroke-width="3" transform="rotate(-15 222 42)"/>'+
+    '<rect x="0" y="196" width="320" height="30" rx="0" fill="#2c335f"/>'+
+    seats+'</svg>';
+}
+// 지난번 본 아이템 수를 기억 → 새로 입은 아이템만 튀어나오게
+function seenItems(m, n){
+  var k='somaClinicSeen_'+m, old=-1;
+  try{ old=Number(localStorage.getItem(k)); if(isNaN(old))old=-1; localStorage.setItem(k,String(n)); }catch(e){}
+  return old;
+}
+
+// ─── 클리닉 탭 (시즌 하나 = 우주인 장비 단계 → 우주선 친구 단계)
+function clinicView(K){
+  function season(m, big){
+    var old=big?seenItems(m.시즌,m.얻음):m.얻음;
+    var pop=(old>=0&&m.얻음>old)?m.얻음-1:-1;   // 처음 본 경우는 튀지 않음
+    var gear=m.단계[0], ship=m.단계[1];
+    var msg = m.완성 ? '🎉 우주 여행 완성! 친구들과 함께 우주로 출발했어요!'
+            : m.횟수 ? '다음 <b>'+esc(m.다음)+'</b>까지 ⭐ '+m.다음까지+'개 더!'
+            : '클리닉 일정이 없습니다.';
+    var pct=m.완성?100:Math.round(((m.별%m.별당)/m.별당)*100);
+    var pic='';
+    if(big){
+      pic = gear.완성 ? charSvg('space',gear.목표,-1,true)+charSvg('ship',ship.얻음,pop-gear.목표,ship.완성,ship.아이템.map(function(x){return x.이름;}))
+                      : charSvg('space',gear.얻음,pop,false);
+    }
+    // 단계별 쿠폰
+    var stages=m.단계.map(function(s){
+      var r = s.지급 ? '<span class="cp got">🎟️ '+esc(s.지급.내용)+' 받음'+(s.지급.날짜?' · '+esc(md(s.지급.날짜)):'')+'</span>'
+            : s.완성 ? '<span class="cp now">🎟️ 데스크에서 쿠폰 받기!</span>'
+            : '<span class="cp">완성하면 🎟️ 쿠폰</span>';
+      return '<div class="stg'+(s.완성?' ok':'')+'"><span>'+esc(s.아이콘)+' '+esc(s.이름)+' <b>'+s.얻음+'/'+s.목표+'</b></span>'+r+'</div>';
+    }).join('');
+    return '<section class="c spc'+(big?'':' small')+'">'+
+      '<div class="vtop"><div><div class="vm">'+esc(m.월표시)+' 클리닉'+(m.종료?' · '+esc(md(m.종료))+'까지':'')+' · '+esc(m.시간.join(', '))+'</div>'+
+      '<div class="vt">🚀 '+esc(m.이름||'별 모으기')+'</div></div>'+
+      '<div class="vs">'+m.얻음+' / '+m.목표+'</div></div>'+pic+
+      '<div class="stars"><div class="sv">⭐ '+m.별+'</div>'+
+        '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+        '<div class="nx">'+(m.완성?'완성!':'다음까지')+'</div></div>'+
+      '<div class="stgs">'+stages+'</div>'+
+      '<div class="kmsg'+(m.완성?' done':'')+'">'+msg+'</div>'+
+    '</section>';
+  }
+  var rec=(K.기록||[]).map(function(x){
+    return '<div class="krow"><div class="kh"><b>'+esc(md(x.날짜))+'</b> <span>'+esc(x.시간)+'</span>'+
+      '<span class="bdg">'+esc(x.출석)+'</span>'+
+      (x.출석==='출석'?'<span class="pt">'+(x.별?'⭐'.repeat(x.별):'☆')+'</span>':'')+'</div>'+
+      (x.출석==='출석'?'<div class="kd">수업 태도 · '+esc(x.태도)+
+        (x.받은것?' <span class="kget">'+esc(x.받은것)+' 획득!</span>':'')+'</div>':'')+
+      (x.코멘트?'<div class="cmt"><small>선생님 코멘트</small>'+esc(x.코멘트).replace(/\n/g,'<br>')+'</div>':'')+
+    '</div>';
+  }).join('');
+  return K.달.map(function(m,i){return season(m,i===0);}).join('')+
+    '<section id="sk" class="c"><h2 class="ct">클리닉 기록'+(N.클리닉?NEW:'')+'</h2>'+
+      (rec||'<div class="empty">아직 클리닉 기록이 없습니다.</div>')+'</section>'+
+    '<section class="c"><h2 class="ct">별 모으기 · 우주 여행 안내</h2>'+
+      '<div class="cs" style="line-height:1.7">· 클리닉에 출석하면 수업 태도에 따라 별을 받아요. (매우 좋음 ⭐⭐⭐ · 좋음 ⭐⭐ · 노력 중 ⭐)<br>'+
+      '· 별이 모이면 먼저 우주인 장비 5가지(우주복 · 부츠 · 장갑 · 산소통 · 헬멧)를 하나씩 입어요. 다 입으면 우주선에 타요.<br>'+
+      '· 그다음 우주선 빈자리에 함께 여행할 친구(고양이 · 강아지 · 원숭이 · 닭)가 한 마리씩 채워져요.<br>'+
+      '· 우주인 장비를 완성하면 한 번, 친구 4마리를 다 모으면 또 한 번 학원 데스크에서 쿠폰을 드려요.<br>'+
+      '· 매번 \'좋음\' 이상이면 기간 안에 모두 완성할 수 있어요.</div></section>';
+}
+
+function row(l,v,p){
+  return '<div class="rowl"><div>'+esc(l)+'</div><div class="bdg">'+esc(v||'-')+'</div>'+
+    '<div class="pt">'+(p?'+'+p+'P':'')+'</div></div>';
+}
+function mini(l,v){
+  return '<div class="mini"><span>'+esc(l)+'</span><strong>'+esc(v||'-')+'</strong></div>';
+}
+function avg(l,v){
+  var n=Number(v||0), w=Math.max(0,Math.min(100,n/4*100));
+  return '<div class="avg"><div class="avl">'+esc(l)+'</div>'+
+    '<div class="avt"><div class="avf" style="width:'+w+'%"></div></div>'+
+    '<div class="avv">'+(n?n.toFixed(1):'-')+'</div></div>';
+}
+// ─── 최근 수업: 날짜를 골라 그날 내용 보기
+var D = null, N = {L:{}}, PH = {};
+// 노하우 공지 내용에서 요일·시간이 들어간 줄만 뽑아 칸에 보여 줌 (시간을 코드에 박지 않음 — 공지를 고치면 같이 바뀜)
+// 홈 노하우 칸에 그대로 보여 줄 글 (원장님 2026-10-16)
+var KH_TEXT='📗 노하우 A반 (금 5시)\n- 교재: 노하우 A2-기본\n\n📘 노하우 B반 (목 5시)\n- 교재: 노하우 B1-기본';   // 반·시간이 바뀌면 여기를 고침 (빈 줄로 나눈 덩어리가 옆으로 나란히 선다)
+// 홈 경시 칸에 그대로 보여 줄 글 (2026-11-02 — 원장님 글이 오면 바꿀 것)
+var KS_TEXT='🏆 원장 직강 · 개별 진도 · 주 1회 2시간\n- 교재: 프리미엄 멕스 → 성대경시 기출';
+// 공지 글에서 요일·시간 줄만 뽑음(book=true면 '교재:' 줄도). 못 찾으면 none
+function khTime(t,none,book){
+  var re=/[월화수목금토일]요일|[(（][월화수목금토일][)）]|\d{1,2}\s*시(?!간)|\d{1,2}:\d{2}/;
+  var pick=function(v){ return String(v||'').split(/\r?\n/).map(function(x){return x.trim().replace(/^[-·•]\s*/,'');})
+    .filter(function(x){return x&&(re.test(x)||(book&&/교재/.test(x)));}).slice(0,6); };
+  var l=pick(t); if(!l.length)l=pick(none); if(!l.length&&none)l=[String(none)];
+  return l.map(function(x){ return /교재/.test(x)?'<small>'+esc(x)+'</small>':esc(x); }).join('<br>');
+}
+function md(s){ s=String(s||''); var m=s.match(/(\d{1,2})\D+(\d{1,2})\D*$/);
+  return m? Number(m[1])+'월 '+Number(m[2])+'일' : s; }
+function pick(i, scroll){
+  var x=(D.수업목록||[])[i]; if(!x)return;
+  [].forEach.call(document.querySelectorAll('.chip'),function(b){
+    b.classList.toggle('on', Number(b.getAttribute('data-i'))===i);
+  });
+  var on=document.querySelector('.chip.on'); if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'});
+  lesson(x);
+  if(scroll)go('s2');
+  if(!PH[x.날짜]){
+    google.script.run.withSuccessHandler(function(p){
+      PH[x.날짜]=p||{알림장:[],코멘트:[]};
+      photoSeen(x, PH[x.날짜]);
+      var cur=document.querySelector('.chip.on');
+      if(!cur||Number(cur.getAttribute('data-i'))===i)lesson(x);
+    }).withFailureHandler(function(){ PH[x.날짜]={알림장:[],코멘트:[]}; })
+      .getLessonPhotos(TOKEN, x.날짜);
+  }
+  markSeen(x);
+}
+// 공지 펼치기·접기 — 그림 공지는 처음 펼칠 때 서버에서 그림을 받아 옴 (한 번 받으면 기억)
+var NTIMG={};
+function ntOpen(el){
+  el.classList.toggle('open');
+  var id=el.getAttribute('data-img'), box=el.querySelector('.nti');
+  if(!id||!box||!el.classList.contains('open'))return;
+  function show(src){ box.innerHTML=src?'<img src="'+src+'" alt="공지 그림">':'그림을 불러오지 못했습니다. 접었다가 다시 눌러 주세요.'; }
+  if(NTIMG[id]){ show(NTIMG[id]); return; }
+  google.script.run.withSuccessHandler(function(src){ NTIMG[id]=src; show(src); })
+    .withFailureHandler(function(){ show(''); }).getNoticeImage(TOKEN, id);
+}
+// ─── 선생님께 남기기: 학부모 글(오른쪽) + 선생님 답장(왼쪽). 다른 학부모 글은 오지 않음
+function replyBox(x, isNew){
+  var L=x.답글||[], d=x.날짜;
+  function t(s){ s=String(s||''); return s? Number(s.slice(5,7))+'/'+Number(s.slice(8,10))+' '+s.slice(11,16) : ''; }
+  function br(s){ return esc(s).replace(/\n/g,'<br>'); }
+  return '<div class="rpl"><small>💬 담임 선생님께 남기기'+(isNew?NEW:'')+'</small>'+
+    L.map(function(m){
+      return '<div class="rmsg me"><div class="rb">'+br(m.내용)+'</div><div class="rt">'+t(m.작성일)+'</div></div>'+
+        (m.답장?'<div class="rmsg tc"><div class="rn">'+esc(m.답장자==='원장'?'원장님':m.답장자==='학원관리자'?'학원관리자':(m.답장자||'담임')+' 선생님')+'</div><div class="rb">'+br(m.답장)+'</div><div class="rt">'+t(m.답장일)+'</div></div>'
+               :'<div class="rwait">선생님이 확인 후 답장해 드려요.</div>');
+    }).join('')+
+    '<textarea id="rp_in" rows="2" maxlength="500" placeholder="이 수업에 대해 궁금한 점이나 전할 말을 남겨 주세요."></textarea>'+
+    '<button class="rsend" id="rp_btn" data-d="'+esc(d)+'" onclick="rpSend(this.getAttribute(\'data-d\'))">보내기</button>'+
+    '<div class="rnote">담임 선생님께만 전달되고, 다른 학부모님께는 보이지 않아요.</div></div>';
+}
+function rpSend(d){
+  var el=document.getElementById('rp_in'), b=document.getElementById('rp_btn'), v=(el.value||'').trim();
+  if(!v){ el.focus(); return; }
+  var x=(D.수업목록||[]).filter(function(y){return y.날짜===d;})[0]; if(!x)return;
+  b.disabled=true; b.textContent='보내는 중…';
+  google.script.run.withSuccessHandler(function(list){
+    x.답글=list||[]; lesson(x); markSeen(x);
+  }).withFailureHandler(function(e){
+    b.disabled=false; b.textContent='보내기'; alert((e&&e.message)||e);
+  }).sendReply(TOKEN, d, v);
+}
+function lesson(x){
+  var el=document.getElementById('lesson'); if(!el)return;
+  var j=x.진도, r=x.기록, p=PH[x.날짜], f=N.F[x.날짜]||{};
+  var wait = p? '' : '<div class="cs" style="margin-top:6px">사진 확인 중…</div>';
+  var h='<div class="hd" style="margin-top:12px"><div class="cs" style="font-weight:800;color:#334f70">'+
+      esc(md(x.날짜))+' 수업'+(N.L[x.날짜]?NEW:'')+'</div>'+
+      (r?'<div class="pill">+'+esc(String(r.점수))+' P</div>':'')+'</div>';
+  h+= j? '<div class="main"><div class="bk">'+esc(j.교재||'학습 교재')+(f.j?NEW:'')+'</div>'+
+         '<div class="un">'+esc(j.단원||'')+(j.위치?' · '+esc(j.위치):'')+'</div></div>'+
+         (j.과제?'<div class="hw"><small>이번 과제</small><b>'+esc(j.과제)+'</b></div>':'')
+       : '';
+  var np=p?pics(p.알림장):'', cp=p?pics(p.코멘트):'';
+  if((j&&j.알림장)||np) h+='<div class="ntc"><small>알림장'+(f.n?NEW:'')+'</small>'+
+      esc(j?j.알림장:'').replace(/\n/g,'<br>')+np+'</div>';
+  if((r&&r.코멘트)||cp) h+='<div class="cmt"><small>선생님 코멘트'+(f.c?NEW:'')+'</small>'+
+      esc(r?r.코멘트:'').replace(/\n/g,'<br>')+cp+'</div>';
+  if(!D.퇴원) h+=replyBox(x, f.a);   // 퇴원생은 글쓰기 없음
+  h+=wait;
+  if(r) h+='<div style="margin-top:11px">'+
+      row('출석', r.출석, r.출석==='출석'?10:0)+row('과제 이행', r.이행, '')+
+      row('과제 완성도', r.완성도, '')+row('수업 참여', r.태도, '')+'</div>';
+  else if(!j) h+='<div class="empty">이날 기록이 없습니다.</div>';
+  el.innerHTML=h;
+}
+
+// ─── NEW 표시: 지난번에 본 내용과 달라진 부분에 붙임 (이 휴대폰에만 기억)
+// 수업은 날짜별로 기억하고, 그 날짜를 열어 봐야 NEW가 사라짐.
+var NEW = '<span class="new">NEW</span>';
+var SEEN_KEY = 'somaSeen_'+TOKEN, SEEN = null;
+function hash(s){
+  s=String(s==null?'':s);var h=5381;
+  for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;
+  return (h>>>0).toString(36)+'.'+s.length;
+}
+function parts(x){
+  var j=x.진도||{}, r=x.기록||{}, o={
+    j: hash([j.교재,j.단원,j.위치,j.과제].join('|')),
+    n: hash(j.알림장||''),
+    c: hash(r.코멘트||''),
+    r: hash([r.출석,r.이행,r.완성도,r.태도,r.점수].join('|')),
+    a: hash((x.답글||[]).map(function(m){return m.답장||'';}).join('|'))
+  };
+  // 사진(p)은 화면이 뜬 뒤 따로 받으므로 photoSeen에서 비교·기억
+  return o;
+}
+// 그 날짜 사진을 받았을 때: 지난번 기억한 사진과 다르면 알림장·코멘트에 NEW, 지금 사진을 기억
+function photoSeen(x, ph){
+  if(!SEEN)return;
+  var d=x.날짜, h=hash((ph.알림장||[]).join('')+'#'+(ph.코멘트||[]).join(''));
+  var o=SEEN.L[d];
+  if(o&&o.p&&o.p!==h){
+    var f=N.F[d]||(N.F[d]={});
+    if((ph.알림장||[]).length)f.n=1;
+    if((ph.코멘트||[]).length)f.c=1;
+  }
+  if(o){ o.p=h; saveSeen(); }
+}
+function seen(d){
+  var e=d.평가||{}, L=d.수업목록||[];
+  var now={
+    v:2,
+    평가: hash([e.날짜,e.교재,e.회차,e.점수].join('|')),
+    공지: hash((d.공지||[]).map(function(x){return x.제목+'|'+x.내용+(x.그림?'|'+x.그림:'');}).join('||')),
+    클리닉: d.클리닉 ? hash((d.클리닉.기록||[]).map(function(x){return [x.날짜,x.시간,x.출석,x.태도,x.코멘트].join('|');}).join('||')+
+      '#'+(d.클리닉.달||[]).map(function(m){return (m.단계||[]).map(function(s){return s.지급?m.시즌+s.key:'';}).join('');}).join(',')) : '',
+    L:{}
+  };
+  var old=null, out={L:{},F:{}};
+  try{old=JSON.parse(localStorage.getItem(SEEN_KEY)||'null');}catch(x){}
+  var oldL=(old&&old.L)||{};
+  L.forEach(function(x){
+    var p=parts(x), o=oldL[x.날짜];
+    // 이전 방식으로 기억된 휴대폰(v2 이전)·처음 연 휴대폰은 표시 없이 기억만 함
+    if(!old||!old.v){ now.L[x.날짜]=p; return; }
+    if(!o){ out.L[x.날짜]=true; out.F[x.날짜]={j:1,n:!!(x.진도&&x.진도.알림장),c:!!(x.기록&&x.기록.코멘트)};
+            now.L[x.날짜]=null; return; }
+    // a: 선생님 답장 (예전에 기억된 것엔 a가 없으므로 그때는 비교하지 않음)
+    var f={j:o.j!==p.j, n:o.n!==p.n||(p.p&&o.p&&o.p!==p.p), c:o.c!==p.c||(p.p&&o.p&&o.p!==p.p), r:o.r!==p.r, a:o.a!==undefined&&o.a!==p.a};
+    if(f.j||f.n||f.c||f.r||f.a){ out.L[x.날짜]=true; out.F[x.날짜]=f; now.L[x.날짜]=o; }
+    else { if(!p.p&&o.p)p.p=o.p; now.L[x.날짜]=p; }
+  });
+  if(old){ out.평가=old.평가!==now.평가; out.공지=old.공지!==now.공지;
+           // 클리닉을 처음 등록한 경우(이전 기억 없음)는 기록이 있을 때만 NEW
+           out.클리닉=!!now.클리닉&&(old.클리닉||'')!==now.클리닉&&!!(d.클리닉.기록||[]).length; }
+  SEEN=now;
+  saveSeen();
+  return out;
+}
+// 그 날짜를 열어 본 순간 '본 것'으로 기억 (화면의 NEW는 이번에는 그대로 둠)
+function markSeen(x){
+  if(!SEEN)return;
+  var p=parts(x), o=SEEN.L[x.날짜];
+  if(!p.p&&o&&o.p)p.p=o.p;
+  SEEN.L[x.날짜]=p;
+  saveSeen();
+  seenNow[x.날짜]=1;
+  var dot=document.querySelector('.chip[data-i="'+(D.수업목록||[]).indexOf(x)+'"] .dot');
+  if(dot)dot.remove();
+  var left=(D.수업목록||[]).some(function(y){return N.L[y.날짜]&&!seenNow[y.날짜];});
+  var nd=document.getElementById('nd-class'); if(nd)nd.hidden=!left;
+}
+var seenNow={};
+function saveSeen(){
+  var s={v:2,평가:SEEN.평가,공지:SEEN.공지,클리닉:SEEN.클리닉,L:{}};
+  Object.keys(SEEN.L).forEach(function(k){ if(SEEN.L[k])s.L[k]=SEEN.L[k]; });
+  try{localStorage.setItem(SEEN_KEY,JSON.stringify(s));}catch(x){}
+}
+
+function pics(list){
+  list=(list||[]).filter(function(s){return /^data:image\//.test(s);});
+  if(!list.length)return '';
+  return '<div class="pics'+(list.length===1?' one':'')+'">'+list.map(function(s){
+    return '<img src="'+esc(s)+'" onclick="zoom(this.src)" alt="사진">';
+  }).join('')+'</div>';
+}
+function zoom(src){
+  var z=document.createElement('div');
+  z.className='zoom';
+  z.innerHTML='<img src="'+esc(src)+'" alt="사진">'+
+    '<div class="zh">사진을 길게 누르면 휴대폰에 저장할 수 있어요 · 화면을 누르면 닫혀요</div>';
+  z.onclick=function(){z.remove();};
+  document.body.appendChild(z);
+}
+// ── 학원 일정 달력 (구글 캘린더 '소마'·'소마앤하이스트', 서버 parent/Calendar.js academyEvents_) ──
+// 월 넘기기 ‹ ›(일정 있는 달 범위 안), 날짜를 누르면 그 날 일정, 안 누르면 오늘부터 다가오는 일정 4개
+var SC = { ev: [], y: 0, m: 0, sel: '' };
+function scYmd(y, m, d){ return y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2); }
+function scToday(){ var t=new Date(); return scYmd(t.getFullYear(), t.getMonth()+1, t.getDate()); }
+function scInit(ev){
+  SC.ev = (ev||[]).filter(function(e){ return e && e.날짜; });
+  if(!SC.ev.length) return '';
+  var t=new Date(); SC.y=t.getFullYear(); SC.m=t.getMonth()+1; SC.sel='';
+  return '<section class="c scal" id="scal">'+scHtml()+'</section>';
+}
+function scOn(e, ymd){ return e.날짜 <= ymd && (e.끝||e.날짜) >= ymd; }
+function scMd(s){ return Number(s.slice(5,7))+'/'+Number(s.slice(8,10)); }
+function scLine(e){
+  var span = e.끝 && e.끝 > e.날짜 ? scMd(e.날짜)+'~'+scMd(e.끝) : scMd(e.날짜)+' ('+'일월화수목금토'.charAt(new Date(+e.날짜.slice(0,4), +e.날짜.slice(5,7)-1, +e.날짜.slice(8,10)).getDay())+')';
+  return '<div class="sli"><span>'+esc(span)+'</span><div>'+esc(e.제목)+(e.시간?'<em>'+esc(e.시간)+'</em>':'')+'</div></div>';
+}
+function scHtml(){
+  var y=SC.y, m=SC.m, first=new Date(y, m-1, 1).getDay(), last=new Date(y, m, 0).getDate(), today=scToday();
+  var ym=y+'-'+('0'+m).slice(-2);
+  var minYm=SC.ev[0].날짜.slice(0,7), maxYm=SC.ev.reduce(function(a,e){ var z=(e.끝||e.날짜).slice(0,7); return z>a?z:a; }, today.slice(0,7));
+  if(today.slice(0,7) < minYm) minYm=today.slice(0,7);
+  var g='';
+  '일월화수목금토'.split('').forEach(function(w,i){ g+='<div class="w'+(i===0?' su':i===6?' sa':'')+'">'+w+'</div>'; });
+  for(var i=0;i<first;i++) g+='<div class="d x"></div>';
+  for(var dd=1; dd<=last; dd++){
+    var k=scYmd(y,m,dd), wd=(first+dd-1)%7;
+    var has=SC.ev.some(function(e){ return scOn(e,k); });
+    g+='<button class="d'+(wd===0?' su':wd===6?' sa':'')+(k===today?' td':'')+(has?' ev':'')+(k===SC.sel?' on':'')+
+      '" onclick="scPick(\''+k+'\')"><b>'+dd+'</b>'+(has?'<i></i>':'')+'</button>';
+  }
+  var list, head;
+  if(SC.sel){
+    list=SC.ev.filter(function(e){ return scOn(e, SC.sel); });
+    head=scMd(SC.sel)+' 일정';
+  } else {
+    list=SC.ev.filter(function(e){ return (e.끝||e.날짜) >= today; }).slice(0,4);
+    head='다가오는 일정';
+  }
+  return '<div class="sch"><div class="sct">📅 학원 일정</div><div class="scm">'+
+      '<button onclick="scMove(-1)"'+(ym<=minYm?' disabled':'')+'>‹</button>'+y+'년 '+m+'월'+
+      '<button onclick="scMove(1)"'+(ym>=maxYm?' disabled':'')+'>›</button></div></div>'+
+    '<div class="scg">'+g+'</div>'+
+    '<div class="scl"><div class="slh">'+esc(head)+'</div>'+
+      (list.length? list.map(scLine).join('') : '<div class="none">일정이 없어요</div>')+'</div>';
+}
+function scDraw(){ var el=document.getElementById('scal'); if(el) el.innerHTML=scHtml(); }
+function scMove(n){ SC.m+=n; if(SC.m<1){SC.m=12;SC.y--;} if(SC.m>12){SC.m=1;SC.y++;} SC.sel=''; scDraw(); }
+function scPick(k){ SC.sel = SC.sel===k ? '' : k; scDraw(); }
+
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+</script>
+</body>
+</html>
