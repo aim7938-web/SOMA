@@ -28,6 +28,12 @@
 .nt.fold.open .ntv::after{content:'접기 ▴'}
 .ntt{font-size:14.5px;font-weight:900;margin-bottom:6px}
 .ntb{font-size:13px;color:#4a5563;line-height:1.6}
+/* [공지] 탭 — 수강안내문 단추 (2026-11-30 원장님, 데스크가 관리) */
+.gdh{font-size:15px;font-weight:800;color:#243b53;margin:4px 2px 8px}
+.gdh small{font-weight:400;font-size:12px;color:#7a8794;margin-left:6px}
+.nt.gd{border:2px solid #243b53;background:#f4f7fb}
+.nt.gd .ntt{font-weight:800;color:#243b53}
+.gdpdf{display:block;margin-top:10px;text-align:center;background:#243b53;color:#fff;border-radius:10px;padding:12px;font-weight:700;text-decoration:none}
 .ntg{display:inline-block;font-size:10.5px;font-weight:800;color:#8a6d1f;
  background:#fff4d8;padding:3px 8px;border-radius:999px;margin-bottom:6px}
 :root{--bg:#f5f7fb;--card:#fff;--ink:#18212b;--dim:#7a8593;--line:#e8ecf2}
@@ -761,7 +767,21 @@ function draw(d){
      '<div class="cs">달마다 모은 에너지입니다.</div>'+
      (hist||'<div class="empty">기록이 없습니다.</div>')+'</section>';
 
+  // [공지] 탭 (2026-11-30 원장님): 위에 수강안내문 단추(데스크 앱이 관리, 서버 parent/Guide.js), 아래에 학원 공지 전체
+  var GD = d.수강안내||[];
+  var noticeView =
+    (GD.length?'<div class="gdh">📄 수강안내문<small>눌러서 펼쳐 보세요</small></div>'+GD.map(function(g){
+      return '<div class="nt fold gd"'+(g.종류==='img'?' data-gimg="'+esc(g.파일)+'"':'')+' onclick="gdOpen(this)">'+
+        '<div class="ntt">'+(g.종류==='pdf'?'📄 ':g.종류==='img'?'🖼️ ':'')+esc(g.제목)+'<span class="ntv"></span></div>'+
+        '<div class="ntb">'+esc(g.내용).replace(/\n/g,'<br>')+
+          (g.종류==='img'?'<div class="nti">그림을 불러오는 중…</div>':'')+
+          (g.종류==='pdf'?'<a class="gdpdf" href="https://drive.google.com/file/d/'+encodeURIComponent(g.파일)+'/view" target="_blank" rel="noopener" onclick="event.stopPropagation()">📄 안내문 PDF 열기</a>':'')+
+        '</div></div>';
+    }).join(''):'')+
+    '<div class="gdh">📢 학원 공지</div>'+
+    ((ntImp+nt)||'<div class="empty">지금 게시 중인 공지가 없습니다.</div>');
   var tabs = [['home','🚀','홈',false],['class','📘','정규',lessonNew],['rec','✓','평가·기록',N.평가]];
+  if(!d.퇴원) tabs.push(['notice','📢','공지',false]);
   if(K) tabs.push(['clinic','⭐','클리닉',N.클리닉]);
   if(d.노하우) tabs.push(['know','🚩','노하우',false]);   // 노하우 반 학생만
   if(d.경시) tabs.push(['contest','🏆','경시',false]);   // 경시 반 학생만
@@ -786,6 +806,7 @@ function draw(d){
      '<div class="view" id="v-home">'+home+'</div>'+
      '<div class="view" id="v-class" hidden>'+lessonView+'</div>'+
      '<div class="view" id="v-rec" hidden>'+recView+'</div>'+
+     (d.퇴원?'':'<div class="view" id="v-notice" hidden>'+noticeView+'</div>')+
      (K?'<div class="view" id="v-clinic" hidden>'+clinicView(K)+'</div>':'')+
      (d.노하우?'<div class="view" id="v-know" hidden>'+knowView(d.노하우)+'</div>':'')+
      (d.경시?'<div class="view" id="v-contest" hidden>'+contestView(d.경시)+'</div>':'')+
@@ -1749,6 +1770,16 @@ function ntOpen(el){
   if(NTIMG[id]){ show(NTIMG[id]); return; }
   google.script.run.withSuccessHandler(function(src){ NTIMG[id]=src; show(src); })
     .withFailureHandler(function(){ show(''); }).getNoticeImage(TOKEN, id);
+}
+// 수강안내문 펼치기 — 그림은 처음 펼칠 때 서버(parent/Guide.js getGuideImage)에서 받아 옴
+function gdOpen(el){
+  el.classList.toggle('open');
+  var id=el.getAttribute('data-gimg'), box=el.querySelector('.nti');
+  if(!id||!box||!el.classList.contains('open'))return;
+  function show(src){ box.innerHTML=src?'<img src="'+src+'" alt="수강안내문">':'그림을 불러오지 못했습니다. 접었다가 다시 눌러 주세요.'; }
+  if(NTIMG['g'+id]){ show(NTIMG['g'+id]); return; }
+  google.script.run.withSuccessHandler(function(src){ NTIMG['g'+id]=src; show(src); })
+    .withFailureHandler(function(){ show(''); }).getGuideImage(TOKEN, id);
 }
 // ─── 선생님께 남기기: 학부모 글(오른쪽) + 선생님 답장(왼쪽). 다른 학부모 글은 오지 않음
 function replyBox(x, isNew){
