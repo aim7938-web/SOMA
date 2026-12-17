@@ -592,7 +592,7 @@ details.dgf[open]>summary .ct i .o{display:none}details.dgf:not([open])>summary 
 <div id="app" class="app"><div class="load">항해 기록을 불러오는 중…</div></div>
 
 <script>
-var TOKEN = String(new URLSearchParams(location.search).get('t') || '').replace(/[^w-]/g, '').slice(0, 80);
+var TOKEN = String(new URLSearchParams(location.search).get('t') || '').replace(/[^\w-]/g, '').slice(0, 80);
 var WRAPPED = true;
 // 예전 링크(script.google.com)로 바로 연 경우 → 알림이 되는 새 주소로 안내
 var NEWURL = 'https://aim7938-web.github.io/SOMA/?t=' + encodeURIComponent(TOKEN);
@@ -1088,7 +1088,7 @@ function sgAskHtml(S){
   function who(n){ return n==='원장'?'원장님':n==='학원관리자'?'학원관리자':(n?n+' 선생님':'학원'); }
   return '<h2 class="ct">💬 수강신청 문의</h2><div class="cs">반 선택·시간·승급 등 수강신청에 대해 궁금한 점을 남겨 주세요.</div>'+
     '<div class="rpl">'+(S.문의||[]).map(function(m){
-      return '<div class="rmsg me"><div class="rb">'+br(m.내용)+'</div><div class="rt">'+t(m.작성일)+'</div></div>'+
+      return (String(m.내용||'').trim()?'<div class="rmsg me"><div class="rb">'+br(m.내용)+'</div><div class="rt">'+t(m.작성일)+'</div></div>':'')+
         (m.답장?'<div class="rmsg tc"><div class="rn">'+esc(who(m.답장자))+'</div><div class="rb">'+br(m.답장)+'</div><div class="rt">'+t(m.답장일)+'</div></div>'
                :'<div class="rwait">학원에서 확인 후 답장해 드려요.</div>');
     }).join('')+
@@ -1296,12 +1296,23 @@ function ysStamp(d){
     '</g></svg>';
 }
 // 사진 고르기 → 휴대폰에서 긴 쪽 1024px JPEG로 줄여서 올림 (원본 3~5MB → 약 150KB)
+// 2026-12-16 원장님(학부모 두 분 불편): ① 고르기 칸을 화면에 붙여 둠 — 붙이지 않으면 아이폰·카톡 등에서 사진을 골라도
+// 아무 일이 안 일어날 때가 있었다 ② 올리는 중 60초가 지나도 답이 없으면 단추를 다시 켜고 '다시 눌러 주세요'
+var YS_IN=null, YS_T=0, YS_ID=0;
+function ysOn(){ clearTimeout(YS_T); [].forEach.call(document.querySelectorAll('.ysbtn'),function(b){b.disabled=false;}); }
 function ysPick(kind){
-  var f=document.createElement('input'); f.type='file'; f.accept='image/*';
+  if(YS_IN&&YS_IN.parentNode)YS_IN.parentNode.removeChild(YS_IN);
+  var f=YS_IN=document.createElement('input'); f.type='file'; f.accept='image/*';
+  f.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+  document.body.appendChild(f);
   f.onchange=function(){
     var file=f.files&&f.files[0]; if(!file)return;
-    var msg=document.getElementById('ysmsg'); msg.innerHTML='<div class="ysing">사진을 올리는 중이에요…</div>';
+    var my=++YS_ID;
+    var msg=document.getElementById('ysmsg'); msg.innerHTML='<div class="ysing">사진을 올리는 중이에요… (조금 걸릴 수 있어요)</div>';
     [].forEach.call(document.querySelectorAll('.ysbtn'),function(b){b.disabled=true;});
+    clearTimeout(YS_T);
+    YS_T=setTimeout(function(){ if(my!==YS_ID)return; ysOn();
+      var m=document.getElementById('ysmsg'); if(m)m.innerHTML='<div class="yserr">인터넷이 느려서 아직 답이 없어요. 잠시 뒤 달력에 도장이 없으면 사진 단추를 다시 눌러 주세요.</div>'; },60000);
     var url=URL.createObjectURL(file), img=new Image();
     img.onload=function(){
       var max=1024,w=img.naturalWidth,h=img.naturalHeight,r=Math.min(1,max/Math.max(w,h));
@@ -1309,6 +1320,7 @@ function ysPick(kind){
       var g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
       URL.revokeObjectURL(url);
       google.script.run.withSuccessHandler(function(y){
+        clearTimeout(YS_T);
         YSP_={}; D.연산왕=y; if(kind==='인증')YS_NEW=y.오늘; ysDraw(); YS_NEW='';
         // 이번 회차를 막 달성하면 왕관 뱃지를 바로 더함 (서버는 다음에 열 때 같은 값을 줌)
         var K=D.왕관||{개수:0,뱃지:[]};
@@ -1318,11 +1330,13 @@ function ysPick(kind){
         }
         document.getElementById('ysmsg').innerHTML='<div class="ysok">'+(kind==='표지'?'표지를 올렸어요. 이제 매일 인증할 수 있어요!':'오늘 인증 완료! 잘했어요 👏')+'</div>';
       }).withFailureHandler(function(e){
-        [].forEach.call(document.querySelectorAll('.ysbtn'),function(b){b.disabled=false;});
-        document.getElementById('ysmsg').innerHTML='<div class="yserr">'+esc(e.message||e)+'</div>';
+        ysOn();
+        var m=String((e&&e.message)||e||'');
+        if(/network|failed to fetch|timed? ?out|timeout|lock|too many|동시/i.test(m)) m='잠깐 연결이 원활하지 않았어요. 사진 단추를 다시 눌러 주세요.';
+        document.getElementById('ysmsg').innerHTML='<div class="yserr">'+esc(m)+'</div>';
       }).ysUpload(TOKEN, kind, c.toDataURL('image/jpeg',0.7));
     };
-    img.onerror=function(){ URL.revokeObjectURL(url); [].forEach.call(document.querySelectorAll('.ysbtn'),function(b){b.disabled=false;});
+    img.onerror=function(){ URL.revokeObjectURL(url); ysOn();
       document.getElementById('ysmsg').innerHTML='<div class="yserr">이 사진은 열 수 없어요. 다른 사진으로 해 주세요.</div>'; };
     img.src=url;
   };
@@ -1410,7 +1424,7 @@ function kspReplyHtml(Q){
   function br(s){ return esc(s).replace(/\n/g,'<br>'); }
   return '<div class="rpl" style="margin-top:0"><small>💬 원장님께 남기기</small>'+
     (Q.답글||[]).map(function(m){
-      return '<div class="rmsg me"><div class="rb">'+br(m.내용)+'</div><div class="rt">'+t(m.작성일)+'</div></div>'+
+      return (String(m.내용||'').trim()?'<div class="rmsg me"><div class="rb">'+br(m.내용)+'</div><div class="rt">'+t(m.작성일)+'</div></div>':'')+
         (m.답장?'<div class="rmsg tc"><div class="rn">'+esc(m.답장자==='학원관리자'?'학원관리자':'원장님')+'</div><div class="rb">'+br(m.답장)+'</div><div class="rt">'+t(m.답장일)+'</div></div>'
                :'<div class="rwait">원장님이 확인 후 답장해 드려요.</div>');
     }).join('')+
@@ -1788,7 +1802,7 @@ function replyBox(x, isNew){
   function br(s){ return esc(s).replace(/\n/g,'<br>'); }
   return '<div class="rpl"><small>💬 담임 선생님께 남기기'+(isNew?NEW:'')+'</small>'+
     L.map(function(m){
-      return '<div class="rmsg me"><div class="rb">'+br(m.내용)+'</div><div class="rt">'+t(m.작성일)+'</div></div>'+
+      return (String(m.내용||'').trim()?'<div class="rmsg me"><div class="rb">'+br(m.내용)+'</div><div class="rt">'+t(m.작성일)+'</div></div>':'')+
         (m.답장?'<div class="rmsg tc"><div class="rn">'+esc(m.답장자==='원장'?'원장님':m.답장자==='학원관리자'?'학원관리자':(m.답장자||'담임')+' 선생님')+'</div><div class="rb">'+br(m.답장)+'</div><div class="rt">'+t(m.답장일)+'</div></div>'
                :'<div class="rwait">선생님이 확인 후 답장해 드려요.</div>');
     }).join('')+
