@@ -30,7 +30,18 @@
 <div id="bar"><div class="tx"></div><button class="go" hidden></button><button class="x" aria-label="닫기">×</button></div>
 <script>
   // 학부모 앱(Apps Script) 배포 주소 — parent/올리기.bat의 배포 ID와 같아야 함
-  var APP = 'https://script.google.com/macros/s/AKfycbxlWIKcyRJIoTlemPGlXT2IYm2tUWP5Tx9je8yvlTW5iunXPBxr7Yf0lnpcojBU0Kws/exec';
+  // 새 서버 스위치 (2026-12-16): 전환하는 날 true → 같은 저장소의 app/app.html(새 서버 화면)을 열고 알림 등록도 새 서버로. 되돌릴 때 false.
+  var NEW_SERVER = false;
+  var APP = NEW_SERVER ? 'app/app.html'
+    : 'https://script.google.com/macros/s/AKfycbxlWIKcyRJIoTlemPGlXT2IYm2tUWP5Tx9je8yvlTW5iunXPBxr7Yf0lnpcojBU0Kws/exec';
+  // 알림 등록·해제를 보내는 곳: 옛 앱은 doPost {action}, 새 서버는 {fn, args}
+  function postPush(action, args) {
+    if (NEW_SERVER) return fetch('https://bqdazkvxecfpwecquznb.supabase.co/functions/v1/soma-parent', { method: 'POST', mode: 'no-cors',
+      body: JSON.stringify({ fn: action + '_', args: args }) });
+    var o = { action: action, t: args[0], fcm: args[1] };
+    if (args[2]) o.ua = args[2];
+    return fetch(APP, { method: 'POST', mode: 'no-cors', body: JSON.stringify(o) });
+  }
 
   // 알림(FCM) 설정 — Firebase 콘솔의 웹 앱 설정값과 웹 푸시 인증서(VAPID 공개키). 공개돼도 되는 값.
   // apiKey가 비어 있으면 알림 기능은 숨겨짐.
@@ -193,8 +204,7 @@
       return fbMsg().then(function (f) {
         return f.m.getToken(f.msg, { vapidKey: PUSH.vapidKey, serviceWorkerRegistration: reg }).then(function (fcm) {
           if (!fcm) return;
-          return fetch(APP, { method: 'POST', mode: 'no-cors',
-            body: JSON.stringify({ action: 'unsubscribe', t: t, fcm: fcm }) })
+          return postPush('unsubscribe', [t, fcm])
             .then(function () { return f.m.deleteToken(f.msg); });
         });
       });
@@ -210,10 +220,7 @@
         if (!fcm) return;
         var key = t + '|' + fcm, last = (store('somaPushReg') || '').split('#');
         if (last[0] === key && Date.now() - Number(last[1] || 0) < 7 * 864e5) return;
-        return fetch(APP, {
-          method: 'POST', mode: 'no-cors',
-          body: JSON.stringify({ action: 'subscribe', t: t, fcm: fcm, ua: navigator.userAgent.slice(0, 150) })
-        }).then(function () { store('somaPushReg', key + '#' + Date.now()); });
+        return postPush('subscribe', [t, fcm, navigator.userAgent.slice(0, 150)]).then(function () { store('somaPushReg', key + '#' + Date.now()); });
       })
       .catch(function () {});
   }
