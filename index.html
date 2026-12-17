@@ -31,7 +31,7 @@
 <script>
   // 학부모 앱(Apps Script) 배포 주소 — parent/올리기.bat의 배포 ID와 같아야 함
   // 새 서버 스위치 (2026-12-16): 전환하는 날 true → 같은 저장소의 app/app.html(새 서버 화면)을 열고 알림 등록도 새 서버로. 되돌릴 때 false.
-  var NEW_SERVER = false;
+  var NEW_SERVER = true;
   var APP = NEW_SERVER ? 'app/app.html'
     : 'https://script.google.com/macros/s/AKfycbxlWIKcyRJIoTlemPGlXT2IYm2tUWP5Tx9je8yvlTW5iunXPBxr7Yf0lnpcojBU0Kws/exec';
   // 알림 등록·해제를 보내는 곳: 옛 앱은 doPost {action}, 새 서버는 {fn, args}
