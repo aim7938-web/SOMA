@@ -590,18 +590,31 @@ details.dgf[open]>summary .ct i .o{display:none}details.dgf:not([open])>summary 
 .fmw span{flex:1;min-width:88px;text-align:center;border-radius:12px;padding:8px 4px;font-size:13px;font-weight:700}
 .fmw b{font-size:18px}
 .fmh{background:#ffe8ec;color:#b3264a}.fms{background:#fff6d6;color:#8a6400}.fmc{background:#e3f3e4;color:#2c6e3a}
-.fmi{position:relative;border-radius:16px;overflow:hidden}
+.fmi{position:relative;border-radius:16px;overflow:hidden;container-type:inline-size}
 .fmi svg{display:block;width:100%;height:auto}
-.fmtag{position:absolute;left:10px;bottom:10px;background:#fff;border-radius:10px;padding:4px 10px;font-weight:800;font-size:13px}
-.fmnow{margin:10px 0;font-size:14px;line-height:1.5}
+.fmi.moving{outline:3px dashed #3f8f4f;cursor:crosshair}
+.fmo{position:absolute;transform:translate(-50%,-85%);line-height:1;pointer-events:none;filter:drop-shadow(0 .6cqw .5cqw rgba(40,60,30,.35))}
+.fmo.live{animation:fmBob 2.4s ease-in-out infinite}.fmo.tree{transform:translate(-50%,-92%)}
+.fmo.dec{animation:fmSway 4s ease-in-out infinite}.fmo.grow{animation:fmBob 3s ease-in-out infinite}
+.fmo[data-sel]{outline:2px dashed #e0533a;border-radius:8px}
+.fmsoil{position:absolute;width:12cqw;height:5cqw;transform:translate(-50%,-50%);background:radial-gradient(#8a5a34,#6a4024);border-radius:50%}
+@keyframes fmBob{0%,100%{margin-top:0}50%{margin-top:-1.2cqw}}
+@keyframes fmSway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.fmmove{margin-top:8px;background:#fff3e0;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.fmb2{border:0;background:#e0533a;color:#fff;border-radius:8px;padding:4px 10px;font-weight:700}
+.fmnow{margin:10px 0;font-size:14px;line-height:1.5}.fmnow small{display:block;color:#6b778d;font-size:12px}
+.fmgoal{background:#eef7ea;border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+.fmbar{height:8px;background:#d9e8d2;border-radius:6px;overflow:hidden;margin-top:6px}.fmbar i{display:block;height:100%;background:linear-gradient(90deg,#7fd36a,#3f8f4f)}
+.fmst{display:flex;justify-content:space-between;border-bottom:1px solid #eef1f5;padding:7px 2px;font-size:14px}.fmst small{color:#6b778d}
 .fmhow{background:#f4f8ef;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.8}
-.fmk{font-size:13px;font-weight:800;color:#3f8f4f;margin:10px 0 6px}
+.fmk{font-size:13px;font-weight:800;color:#3f8f4f;margin:10px 0 6px}.fmk small{font-weight:600;color:#6b778d}
 .fmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}
-.fmit{border:1px solid #e3e7ef;border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.fmit{border:1px solid #e3e7ef;background:#fff;border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px;font:inherit;font-size:13px;color:inherit}
+.fmit:disabled{opacity:.45}.fmit.on{border-color:#e0533a;background:#fff3e0}
 .fme{font-size:28px;line-height:1.2}
 .fmit small{font-size:11px;color:#6b778d}
-.fmhint{margin-top:10px;font-size:12px;color:#6b778d;line-height:1.6}
-.fmbank{font-size:15px}.fmbank b{font-size:22px;color:#2c6e3a}
+.fmhint{margin-top:8px;font-size:12px;color:#6b778d;line-height:1.6}
+.fmbank{font-size:15px}.fmbank b{font-size:22px;color:#2c6e3a}.fmbank small{font-size:12px;color:#6b778d}
 </style>
 </head>
 <body>
@@ -1197,34 +1210,97 @@ function island(n) {
 function lerp(a, b, t) { return a + (b - a) * t; }
 return island;
 })();
+// 섬 위 그림 (학부모 앱 · 칠판 같게): 꾸미기(위치 'x,y' %) · 섬에 사는 것 · 키우는 것
+var FM_SLOT=[[32,40],[68,40],[50,26],[50,64],[24,52],[76,52],[38,24],[62,24],[36,62],[64,62],[28,32],[72,32],[44,72],[56,72],[16,46],[84,46],[50,16],[40,50],[60,50],[50,38]];
+function fmGrow(k){
+  var st=Math.min(2,k.출석||0), em=k.종류==='동물'?['🥚','🐣',k.그림]:k.종류==='과일나무'?['🌱','🌿','🌳']:['🌱','🌿',k.그림];
+  return {em:em[st], size:[5,6.5,8][st]};
+}
+function fmItems(F,decAttr){
+  var h='', used=0, slot=function(){ return FM_SLOT[(used++)%FM_SLOT.length]; };
+  var at=function(p,em,cls,size,extra){ return '<span class="fmo '+(cls||'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%;font-size:'+size+'cqw" '+(extra||'')+'>'+em+'</span>'; };
+  (F.산다||[]).forEach(function(x){ var em=typeof x==='string'?x:x.그림; h+=at(slot(),em,em==='🌳'?'tree':'live',em==='🌳'?11:8); });
+  (F.꾸미기||[]).forEach(function(d,i){
+    var p=/^\d+,\d+$/.test(d.위치||'')?d.위치.split(',').map(Number):slot();
+    h+=at(p,d.그림,'dec',9,decAttr?decAttr(d,i):'');
+  });
+  if(F.키움){ var g=fmGrow(F.키움); h+='<span class="fmsoil" style="left:50%;top:47%"></span>'+at([50,47],g.em,'grow',g.size); }
+  return h;
+}
+var FM=null, FM_BUSY=false, FM_MOVE=null;
 function farmView(F){
-  var h='<section class="c fm"><h2 class="ct">🌱 2027 My Farm</h2>'+
+  FM=F;
+  var k=F.키움, full=F.꾸미기.length>=F.자리;
+  var h='<section class="c fm"><h2 class="ct">🌱 '+(F.이름표?esc(F.이름표):'My Farm')+'</h2>'+
     '<div class="fmw"><span class="fmh">❤️ 하트 <b>'+F.하트+'</b></span><span class="fms">⭐ 별 <b>'+F.별+'</b></span><span class="fmc">🎟️ 쿠폰 <b>'+F.쿠폰+'</b>장</span></div>'+
-    '<div class="fmi"><svg viewBox="20 30 480 400" role="img" aria-label="내 섬">'+farmIsland(0)+'</svg>'+
-      (F.이름표?'<div class="fmtag">🏷️ '+esc(F.이름표)+'</div>':'')+'</div>'+
-    '<div class="fmnow">'+(F.키움?'':'🌱 아직 키우는 것이 없어요. 아래 <b>❤️ 씨앗 가게</b>에서 골라 심어요!')+'</div>'+
-    '<div class="fmhow"><b>이렇게 해요</b><br>📚 과제를 해 오면 <b>❤️ 하트</b> (이행·완성도 A ❤️2 · B ❤️1)<br>'+
-      '🌟 수업 태도가 좋으면 선생님이 <b>⭐ 별</b>을 줘요<br>🌱 씨앗은 ❤️'+F.값.씨앗+' · 수업에 '+F.값.자람+'번 오면 다 자라요<br>'+
+    '<div class="fmi'+(FM_MOVE?' moving':'')+'" id="fmIsle" onclick="fmIsleTap(event)"><svg viewBox="20 30 480 400" role="img" aria-label="내 섬">'+farmIsland(0)+'</svg>'+
+      fmItems(F,function(d){ return FM_MOVE===d.key?'data-sel="1"':''; })+'</div>'+
+    (FM_MOVE?'<div class="fmmove">👆 섬에서 놓을 자리를 눌러 주세요 <button class="fmb2" onclick="fmMoveEnd()">그만</button></div>':'');
+  h+='<div class="fmnow">'+(k?k.그림+' <b>'+esc(k.이름)+'</b> 키우는 중 '+'●'.repeat(k.출석)+'○'.repeat(k.필요-k.출석)+
+      '<small>수업에 '+(k.필요-k.출석)+'번 더 오면 다 자라요!</small>'
+    :'🌱 지금은 비어 있어요. '+(F.하트>=F.값.씨앗?'아래 <b>❤️ 씨앗 가게</b>에서 골라 심어요!':'과제를 해 오면 하트가 모여요. (❤️'+F.값.씨앗+'이면 씨앗 하나)'))+'</div>';
+  if(F.반목표) h+='<div class="fmgoal">🧺 이번 달 우리 반 수확 <b>'+F.반목표.수확+' / '+F.반목표.목표+'</b>'+(F.반목표.달성?' · 🎉 달성! 모두 ⭐'+F.값.반목표:' · 채우면 모두 ⭐'+F.값.반목표)+
+    '<div class="fmbar"><i style="width:'+Math.min(100,F.반목표.수확/Math.max(1,F.반목표.목표)*100)+'%"></i></div></div>';
+  h+='<div class="fmhow"><b>이렇게 해요</b><br>📚 과제를 해 오면 <b>❤️ 하트</b> (이행·완성도 A ❤️2 · B ❤️1)<br>'+
+      '🌟 수업 시간에 선생님이 <b>⭐ 별</b>을 줘요<br>🌱 씨앗은 ❤️'+F.값.씨앗+' · 수업에 '+F.값.자람+'번 오면 다 자라요<br>'+
       '🧺 다 자라면 수확해서 <b>데스크에 팔면 쿠폰 '+F.값.팔기+'장</b><br>🏡 ⭐ 별로는 섬을 꾸며요</div></section>';
+  // 창고
+  h+='<section class="c"><h2 class="ct">🧺 창고</h2>'+(F.창고.length?F.창고.map(function(x){
+      return '<div class="fmst"><span>'+esc(x.이름)+'</span><small>'+Number(x.날짜.slice(5,7))+'/'+Number(x.날짜.slice(8))+' 수확</small></div>'; }).join('')+
+      '<div class="fmhint">데스크에 가서 "농장 수확 팔래요!" 하면 하나에 🎟️ 쿠폰 '+F.값.팔기+'장이에요.</div>'
+    :'<div class="fmhint">다 자라면 여기에 모여요. 지금까지 수확 '+F.수확수+'번</div>')+'</section>';
   // 씨앗 가게
-  var kinds=['채소','과일나무','꽃','동물'];
-  h+='<section class="c"><h2 class="ct">❤️ 씨앗 가게 <small>모두 ❤️'+F.값.씨앗+'</small></h2>'+kinds.map(function(k){
-    return '<div class="fmk">'+k+'</div><div class="fmg">'+F.씨앗.filter(function(x){return x.종류===k;}).map(function(x){
-      return '<div class="fmit"><span class="fme">'+x.그림+'</span><b>'+esc(x.이름)+'</b>'+(x.수확물?'<small>'+esc(x.수확물)+'</small>':'')+'</div>';
-    }).join('')+'</div>';
-  }).join('')+'<div class="fmhint">동물은 다 자라면 섬에 살면서 생산물을 수확해요. 하트가 모이면 골라서 심을 수 있어요.</div></section>';
+  var kinds=['채소','과일나무','꽃','동물'], canSeed=!k&&F.하트>=F.값.씨앗;
+  h+='<section class="c"><h2 class="ct">❤️ 씨앗 가게 <small>모두 ❤️'+F.값.씨앗+'</small></h2>'+
+    '<div class="fmhint">'+(k?'지금 키우는 것이 다 자라면 새로 심을 수 있어요.':F.하트<F.값.씨앗?'하트가 '+(F.값.씨앗-F.하트)+'개 더 모이면 심을 수 있어요.':'심고 싶은 것을 눌러요!')+'</div>'+
+    kinds.map(function(t){
+      return '<div class="fmk">'+t+(t==='채소'?'':' <small>다 자라면 섬에 살아요</small>')+'</div><div class="fmg">'+F.씨앗.filter(function(x){return x.종류===t;}).map(function(x){
+        return '<button class="fmit" '+(canSeed?'':'disabled ')+'onclick="fmBuy(\'seed\',\''+x.id+'\',\''+esc(x.이름)+'\')"><span class="fme">'+x.그림+'</span><b>'+esc(x.이름)+'</b>'+(t==='채소'?'':'<small>'+esc(x.수확물)+'</small>')+'</button>';
+      }).join('')+'</div>';
+    }).join('')+'</section>';
   // 꾸미기 가게
-  h+='<section class="c"><h2 class="ct">⭐ 꾸미기 가게</h2>'+['작은 것','중간','큰 것'].map(function(k){
-    return '<div class="fmk">'+k+'</div><div class="fmg">'+F.가게.filter(function(x){return x.크기===k;}).map(function(x){
-      return '<div class="fmit"><span class="fme">'+x.그림+'</span><b>'+esc(x.이름)+'</b><small>⭐'+x.값+'</small></div>';
+  h+='<section class="c"><h2 class="ct">⭐ 꾸미기 가게</h2><div class="fmhint">섬 자리 '+F.꾸미기.length+' / '+F.자리+(full?' · 꽉 찼어요! 섬을 넓혀 보세요':'')+'</div>'+['작은 것','중간','큰 것'].map(function(t){
+    return '<div class="fmk">'+t+'</div><div class="fmg">'+F.가게.filter(function(x){return x.크기===t;}).map(function(x){
+      return '<button class="fmit" '+(F.별>=x.값&&!full?'':'disabled ')+'onclick="fmBuy(\'decor\',\''+x.id+'\',\''+esc(x.이름)+'\')"><span class="fme">'+x.그림+'</span><b>'+esc(x.이름)+'</b><small>⭐'+x.값+'</small></button>';
     }).join('')+'</div>';
-  }).join('')+'<div class="fmk">특별</div><div class="fmg"><div class="fmit"><span class="fme">🏝️</span><b>섬 넓히기</b><small>⭐'+F.값.땅+'</small></div>'+
-    '<div class="fmit"><span class="fme">🏷️</span><b>내 섬 이름표</b><small>처음 한 번 무료</small></div></div>'+
-    '<div class="fmhint">산 꾸미기는 섬 위 원하는 자리에 놓을 수 있어요.</div></section>';
+  }).join('')+'<div class="fmk">특별</div><div class="fmg">'+
+    '<button class="fmit" '+(F.별>=F.값.땅?'':'disabled ')+'onclick="fmBuy(\'land\',\'\',\'섬 넓히기\')"><span class="fme">🏝️</span><b>섬 넓히기</b><small>⭐'+F.값.땅+' · 자리 +4</small></button>'+
+    '<button class="fmit" onclick="fmNameTag()"><span class="fme">🏷️</span><b>섬 이름표</b><small>'+(F.이름표?esc(F.이름표):'무료')+'</small></button></div>';
+  if(F.꾸미기.length) h+='<div class="fmk">내 꾸미기 <small>[옮기기]를 누르고 섬에서 자리를 골라요</small></div><div class="fmg">'+F.꾸미기.map(function(d){
+    return '<button class="fmit'+(FM_MOVE===d.key?' on':'')+'" onclick="fmMoveStart(\''+d.key+'\')"><span class="fme">'+d.그림+'</span><b>'+esc(d.이름)+'</b><small>옮기기</small></button>'; }).join('')+'</div>';
+  h+='</section>';
   // 쿠폰 통장
-  h+='<section class="c"><h2 class="ct">🎟️ 쿠폰 통장</h2><div class="fmbank">지금 <b>'+F.쿠폰+'장</b></div>'+
+  h+='<section class="c"><h2 class="ct">🎟️ 쿠폰 통장</h2><div class="fmbank">지금 <b>'+F.쿠폰+'장</b> <small>(지금까지 받은 쿠폰 '+F.받은쿠폰+'장)</small></div>'+
     '<div class="fmhint">데스크에서 원하는 만큼 종이 쿠폰으로 바꿀 수 있어요. 종이 쿠폰은 잃어버리면 다시 받을 수 없으니 잘 챙겨요!<br>🛍️ 마켓 데이: 4월 말 · 8월 말 · 12월</div></section>';
   return h;
+}
+function fmDraw(F){ D.농장=F; var v=document.getElementById('v-farm'); if(v)v.innerHTML=farmView(F); }
+function fmRun(fn,args,msg){
+  if(FM_BUSY)return; FM_BUSY=true;
+  var r=google.script.run.withSuccessHandler(function(F){FM_BUSY=false;fmDraw(F);if(msg)alert(msg);})
+    .withFailureHandler(function(e){FM_BUSY=false;alert(e.message||e);});
+  r[fn].apply(r,[TOKEN].concat(args));
+}
+function fmBuy(kind,id,name){
+  if(kind==='seed'&&confirm(name+' 씨앗을 심을까요? (❤️'+FM.값.씨앗+')')) fmRun('farmBuySeed',[id],'🌱 '+name+'을(를) 심었어요! 수업에 '+FM.값.자람+'번 오면 다 자라요.');
+  if(kind==='decor'&&confirm(name+'을(를) 살까요?')) fmRun('farmBuyDecor',[id],'🎉 '+name+'이(가) 섬에 생겼어요! [옮기기]로 자리를 바꿀 수 있어요.');
+  if(kind==='land'&&confirm('⭐'+FM.값.땅+'로 섬을 넓힐까요? (꾸미기 자리 +4)')) fmRun('farmBuyLand',[],'🏝️ 섬이 넓어졌어요!');
+}
+function fmNameTag(){
+  var t=prompt('우리 섬 이름을 지어 주세요 (10자까지)',FM.이름표||''); if(t===null)return;
+  fmRun('farmName',[t.trim()]);
+}
+function fmMoveStart(key){ FM_MOVE=FM_MOVE===key?null:key; fmDraw(FM); var e=document.getElementById('fmIsle'); if(e&&FM_MOVE)e.scrollIntoView({behavior:'smooth',block:'center'}); }
+function fmMoveEnd(){ FM_MOVE=null; fmDraw(FM); }
+function fmIsleTap(ev){
+  if(!FM_MOVE)return;
+  var b=document.getElementById('fmIsle').getBoundingClientRect();
+  var x=(ev.clientX-b.left)/b.width*100, y=(ev.clientY-b.top)/b.height*100;
+  // 섬 윗면(마름모) 안으로
+  var dx=(x-50)/42, dy=(y-45)/30, m=Math.abs(dx)+Math.abs(dy);
+  if(m>1){ x=50+dx/m*42; y=45+dy/m*30; }
+  var key=FM_MOVE; FM_MOVE=null;
+  fmRun('farmMove',[key,Math.round(x),Math.round(y)]);
 }
 function sgView(S){
   var open=S.상태==='open', mine=S.내반;
